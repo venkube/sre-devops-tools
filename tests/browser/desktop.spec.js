@@ -152,3 +152,27 @@ test('starts in a light theme and keeps the accessible dark-mode choice across r
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   expect(await background()).toBe(light);
 });
+
+test('shows the theme toggle in the shared header on every route', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(() => localStorage.removeItem('eks-compatibility-theme'));
+
+  for (const route of [
+    './',
+    './contact/',
+    './explorer/',
+    './tools/kubectl/',
+    './tools/slo/',
+    './tools/timezone/',
+  ]) {
+    await page.evaluate(() => localStorage.removeItem('eks-compatibility-theme'));
+    await page.goto(route);
+    const toggle = page.locator('.product-actions').getByRole('button', { name: 'Dark mode', exact: true });
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  }
+
+  await page.goto('./explorer/');
+  await expect(page.locator('.workbench-actions #theme-toggle')).toHaveCount(0);
+});

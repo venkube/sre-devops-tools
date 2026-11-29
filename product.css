@@ -171,6 +171,27 @@
   background: #3f35c9;
 }
 
+.theme-button {
+  flex: 0 0 auto;
+  width: 2.7rem;
+  padding-inline: 0;
+}
+
+.theme-icon {
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.theme-sun,
+:root[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-sun {
+  display: inline;
+}
+
 .product-header :focus-visible,
 .product-button:focus-visible {
   outline: 2px solid var(--product-focus);

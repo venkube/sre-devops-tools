@@ -38,7 +38,6 @@ const ui = {
     evidenceTitle: byId("evidence-title"),
     evidence: byId("evidence-content"),
     close: byId("close-evidence"),
-    theme: byId("theme-toggle"),
 };
 
 const readinessFilters = [
@@ -56,30 +55,6 @@ let readiness = "all";
 let alignmentFrame;
 let evidenceTrigger;
 let copyAttempt = 0;
-
-function setTheme(theme) {
-    const dark = theme === "dark";
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    ui.theme.setAttribute("aria-pressed", String(dark));
-}
-
-function setupTheme() {
-    try {
-        setTheme(localStorage.getItem("eks-compatibility-theme"));
-    } catch {
-        setTheme("light");
-    }
-
-    ui.theme.addEventListener("click", () => {
-        const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        setTheme(theme);
-        try {
-            localStorage.setItem("eks-compatibility-theme", theme);
-        } catch {
-            // Theme switching still works when the browser blocks storage.
-        }
-    });
-}
 
 function displayRepository(configured) {
     const pagesSuffix = ".github.io";
@@ -352,7 +327,6 @@ async function loadSnapshot() {
     }
 }
 
-setupTheme();
 setupDialog();
 setupControls();
 setView(view);

@@ -2,8 +2,9 @@ name: Tests
 
 on:
   pull_request:
-  push:
     branches: [main]
+  push:
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -44,3 +45,13 @@ jobs:
       - run: node --test tests/slo-calculator.test.js
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+
+  ci-success:
+    if: ${{ always() }}
+    needs: [python, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Require build and tests to pass
+        if: ${{ needs.python.result != 'success' || needs.browser.result != 'success' }}
+        run: exit 1
