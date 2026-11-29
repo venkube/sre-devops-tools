@@ -59,7 +59,7 @@ The newest matching release is the newest retained line with evidence covering t
 
 The EKS selector uses published versions and defaults to the second-newest when available. `data/settings.json` controls the version window, and `data/components.json` defines the component roster. “Published range” includes the source bounds and suffixes. A review date or pinned source commit is shown only when available.
 
-The AWS-managed add-on sources list current builds for the versions covered by their tables. Older EKS versions can have missing mappings or platform builds. The kube-state-metrics upstream matrix identifies client-go versions, so its lines are recorded as review context unless there is affirmative Kubernetes compatibility evidence. Upstream conditional support dates stay undated when they cannot be represented as an exact date.
+The AWS-managed add-on sources list builds for the versions covered by their tables. Archived AWS docs fill gaps for some older EKS versions. The snapshot keeps an older release when it supplies compatibility evidence for an EKS version missing from the recent lines. kube-state-metrics mappings use the listed release patch and client-go minor where upstream explicitly defines cluster support that way. Upstream conditional support dates stay undated when they cannot be represented as an exact date.
 
 ## Project layout
 

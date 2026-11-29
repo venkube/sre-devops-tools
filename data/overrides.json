@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "componentId": "flux",
+    "line": "2.7",
+    "eksVersion": "1.34",
+    "claim": "stated",
+    "rationale": "The Flux release notes require Kubernetes 1.34.1 for the 1.34 minor. AWS documents 1.34.1 as the initial EKS 1.34 platform patch.",
+    "evidenceUrl": "https://docs.aws.amazon.com/eks/latest/userguide/platform-versions.html#platform-versions-1.34",
+    "reviewDate": "2026-11-29",
+    "caveat": "Applies to Amazon EKS 1.34. See the Flux release notes for the upstream minimum patch."
+  },
+  {
+    "componentId": "flux",
+    "line": "2.8",
+    "eksVersion": "1.34",
+    "claim": "stated",
+    "rationale": "The Flux release notes require Kubernetes 1.34.1 for the 1.34 minor. AWS documents 1.34.1 as the initial EKS 1.34 platform patch.",
+    "evidenceUrl": "https://docs.aws.amazon.com/eks/latest/userguide/platform-versions.html#platform-versions-1.34",
+    "reviewDate": "2026-11-29",
+    "caveat": "Applies to Amazon EKS 1.34. See the Flux release notes for the upstream minimum patch."
+  },
+  {
+    "componentId": "flux",
+    "line": "2.9",
+    "eksVersion": "1.34",
+    "claim": "stated",
+    "rationale": "The Flux release notes require Kubernetes 1.34.1 for the 1.34 minor. AWS documents 1.34.1 as the initial EKS 1.34 platform patch.",
+    "evidenceUrl": "https://docs.aws.amazon.com/eks/latest/userguide/platform-versions.html#platform-versions-1.34",
+    "reviewDate": "2026-11-29",
+    "caveat": "Applies to Amazon EKS 1.34. See the Flux release notes for the upstream minimum patch."
+  }
+]

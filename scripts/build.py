@@ -79,6 +79,7 @@ def build(source: Path, output: Path) -> None:
         staged.mkdir()
         for filename in ROOT_ASSETS:
             copy2(source / filename, staged / filename)
+        copytree(source / "contact", staged / "contact", ignore=_ignore_nonpublic)
         copytree(explorer, staged / "explorer", ignore=_ignore_nonpublic)
         for tool in utility_dirs:
             copytree(tool, staged / "tools" / tool.name, ignore=_ignore_nonpublic)

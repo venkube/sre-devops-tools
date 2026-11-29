@@ -25,6 +25,9 @@ class BuildTests(unittest.TestCase):
         explorer = self.source / "tools" / "explorer"
         for asset in ("styles.css", "app.js", "evidence.js", "markdown.js", "render.js"):
             (explorer / asset).write_text(asset, encoding="utf-8")
+        (self.source / "contact").mkdir()
+        for asset in ("index.html", "contact.css", "contact.js"):
+            (self.source / "contact" / asset).write_text(asset, encoding="utf-8")
         self.snapshot = self.source / SNAPSHOT_PATH
         copy2(ROOT / SNAPSHOT_PATH, self.snapshot)
 
@@ -36,6 +39,8 @@ class BuildTests(unittest.TestCase):
 
         self.assertTrue((self.output / ".nojekyll").is_file())
         self.assertTrue((self.output / "index.html").is_file())
+        for asset in ("index.html", "contact.css", "contact.js"):
+            self.assertTrue((self.output / "contact" / asset).is_file())
         self.assertTrue((self.output / "explorer" / "app.js").is_file())
         for route in ("kubectl", "timezone", "slo", "example"):
             with self.subTest(route=route):

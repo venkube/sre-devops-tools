@@ -3,7 +3,8 @@
 import json
 import unittest
 
-from scripts.extractors.documentation import parse_aws_addon, parse_helm, parse_istio, parse_keda
+from scripts.extractors import _aws_addon_records_with_archive
+from scripts.extractors.documentation import parse_aws_addon, parse_helm, parse_istio, parse_karpenter_archive, parse_keda
 from scripts.extractors.eks import CALENDAR_HEADER, PLATFORM_HEADER, parse_eks_calendar, parse_eks_versions
 from scripts.extractors.parsing import SourceError
 
@@ -66,6 +67,40 @@ class ExtractorTests(unittest.TestCase):
         with self.assertRaisesRegex(SourceError, "duplicate"):
             parse_aws_addon(content.replace(b"<td>1.9", b"<td>1.12"), PUBLIC_URL, "CoreDNS version")
 
+    def test_aws_archive_only_backfills_missing_managed_addon_versions(self):
+        source = "https://example.org/current#kube-proxy-versions"
+        sha = "a" * 40
+        path = "latest/ug/networking/managing-kube-proxy.adoc"
+        component = {
+            "source": {"url": source},
+            "tableHeader": "kube-proxy version",
+            "archivePath": path,
+            "archiveCommits": {"1.30": sha, "1.29": sha, "1.28": "b" * 40},
+        }
+        responses = {
+            source: table(("Kubernetes version", "kube-proxy version"), [
+                ("1.30", "v1.30.14-eksbuild.38"),
+            ]),
+            f"https://raw.githubusercontent.com/awsdocs/amazon-eks-user-guide/{sha}/{path}": b"""
+|===
+| Kubernetes version | \x60kube-proxy\x60 version
+| 1.30 | v1.30.14-eksbuild.20
+| 1.29 | v1.29.15-eksbuild.28
+|===
+
+|===
+| Version | kube-proxy
+| 1.29 | v1.29.15-minimal-eksbuild.16
+|===
+""",
+        }
+        live, archived = _aws_addon_records_with_archive(component, responses.__getitem__, {"1.30", "1.29"})
+        self.assertEqual(live["latest"], "v1.30.14-eksbuild.38")
+        self.assertEqual(archived["latest"], "v1.29.15-eksbuild.28")
+        self.assertEqual(archived["kubernetesRange"], "1.29")
+        self.assertEqual(archived["sourceCommit"], sha)
+        self.assertIn(f"/blob/{sha}/", archived["evidenceUrl"])
+
     def test_helm_minified_table_preserves_descending_published_range(self):
         content = b"<p>The Helm project maintains a release branch for the most recent minor release.</p>"
         content += table(("Helm Version", "Supported Kubernetes Versions"), [
@@ -78,6 +113,23 @@ class ExtractorTests(unittest.TestCase):
         self.assertEqual(records[0]["latest"], "v4.10.1")
         self.assertEqual(records[1]["claim"], "stated")
         self.assertEqual(records[1]["lifecycle"], "end-of-life")
+
+    def test_karpenter_archive_preserves_minimum_patches_and_historical_scope(self):
+        content = table(
+            ("KUBERNETES", "1.28", "1.29", "1.30", "1.31"),
+            [("karpenter", ">= 0.31", ">= 0.34", ">= 0.37", ">= 1.0.5")],
+        )
+        lines, build = parse_karpenter_archive(
+            content, PUBLIC_URL, "1.0", {"1.29", "1.30", "1.31"}, {"1.29", "1.30"},
+        )
+        self.assertEqual(lines, {"0.34", "0.37", "1.0"})
+        metadata = {"0.34": {"latest": "v0.34.13"}, "0.37": {"latest": "v0.37.8"},
+                    "1.0": {"latest": "v1.0.4"}}
+        archived = {row["line"]: row for row in build(metadata)}
+        self.assertEqual(archived["v1.0.x"]["kubernetesRange"], "1.29, 1.30")
+        self.assertEqual(archived["v0.34.x"]["kubernetesRange"], "1.29")
+        self.assertEqual(archived["v1.0.x"]["lifecycle"], "end-of-life")
+        self.assertEqual(archived["v1.0.x"]["evidenceUrl"], PUBLIC_URL)
 
     def test_istio_keeps_tested_only_and_stated_support_separate(self):
         content = table((

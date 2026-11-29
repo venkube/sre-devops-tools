@@ -221,6 +221,24 @@ def _sort_releases(records: list) -> list:
     return sorted(records, key=lambda record: (version_key(record["line"]), record["line"]), reverse=True)
 
 
+def _retain_release_coverage(records, versions, limit):
+    ordered = _sort_releases(records)
+    retained = ordered[:limit]
+    missing = set(versions)
+    for record in retained:
+        missing.difference_update(
+            version for version, claim in record["compatibility"].items() if claim != "needs-review"
+        )
+    for record in ordered[limit:]:
+        covered = {version for version in missing if record["compatibility"][version] != "needs-review"}
+        if covered:
+            retained.append(record)
+            missing.difference_update(covered)
+        if not missing:
+            break
+    return retained
+
+
 def build_snapshot(config: dict, upstream: dict, previous: dict | None = None, *, now: datetime | None = None) -> dict:
     validate_config(config)
     if previous is not None:
@@ -291,7 +309,12 @@ def build_snapshot(config: dict, upstream: dict, previous: dict | None = None, *
             release_records.append(record)
         component = {key: definition[key] for key in ("id", "name", "category")}
         component["source"] = _source_entry(definition["source"])
-        component["releaseCycles"] = _sort_releases(release_records)[:model.MAX_RELEASE_LINES]
+        limit = model.MAX_RELEASE_LINES
+        if definition.get("adapter") == "aws-add-on":
+            limit = max(limit, len(versions))
+        elif definition.get("adapter") == "karpenter":
+            limit += model.MAX_KARPENTER_ARCHIVE_LINES
+        component["releaseCycles"] = _retain_release_coverage(release_records, versions, limit)
         components.append(component)
     if overrides:
         component_id, line = next(iter(overrides))
@@ -346,8 +369,11 @@ def validate_snapshot(snapshot: dict) -> None:
         if component["source"]["url"] not in source_urls:
             raise MatrixError(f"{component_id}.source must reference a snapshot source")
         records = model.require_list(component.get("releaseCycles"), f"{component_id}.releaseCycles")
-        if len(records) > model.MAX_RELEASE_LINES:
-            raise MatrixError(f"{component_id} retains more than {model.MAX_RELEASE_LINES} release lines")
+        limit = max(model.MAX_RELEASE_LINES, len(versions))
+        if component_id == "karpenter":
+            limit = model.MAX_RELEASE_LINES + model.MAX_KARPENTER_ARCHIVE_LINES
+        if len(records) > limit + len(versions):
+            raise MatrixError(f"{component_id} retains too many release lines for the EKS window")
         lines = set()
         for record in records:
             label = f"{component_id} release"

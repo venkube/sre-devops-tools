@@ -1,0 +1,25 @@
+.contact-main { max-width: 1080px; padding-block: clamp(3rem, 7vw, 6rem) 2rem; }
+.contact-intro { max-width: 740px; margin-block-end: 3.5rem; }
+.contact-eyebrow { color: var(--product-accent); font-size: .72rem; font-weight: 750; letter-spacing: .12em; }
+.contact-intro h1 { margin-block: 1rem; font-size: clamp(2.3rem, 5vw, 3.75rem); letter-spacing: -.055em; line-height: 1.1; font-weight: 750; }
+.contact-lead { max-width: 570px; color: var(--product-muted); font-size: 1.12rem; }
+.contact-layout { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.contact-person { background: var(--product-surface); border: 1px solid var(--product-border); border-radius: 1rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
+.contact-avatar { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: var(--product-active); color: var(--product-accent); font-size: 1.1rem; font-weight: 750; margin-block-end: 2rem; }
+.contact-person h2 { margin-block: .75rem .25rem; font-size: 1.65rem; letter-spacing: -.035em; line-height: 1.25; }
+.contact-person p:not(.contact-eyebrow) { color: var(--product-muted); }
+.contact-role { font-size: .85rem; margin-block-end: 1.5rem; }
+.contact-email { margin-block: 2rem .75rem; gap: 1.5rem; }
+.contact-address { display: block; overflow-wrap: anywhere; font-size: .9rem; }
+.contact-main a:not(.product-button) { color: var(--product-accent); text-underline-offset: .22em; }
+.contact-note { font-size: .78rem; margin-block-start: 1rem; }
+.contact-paths > h2 { font-size: 1rem; margin-block-end: .25rem; }
+.contact-path { display: flex; gap: 1rem; padding-block: 1.6rem; border-block-end: 1px solid var(--product-border); }
+.contact-number { color: var(--product-muted); font: .75rem/1.8 ui-monospace, monospace; }
+.contact-path h3 { font-size: 1.08rem; letter-spacing: -.02em; }
+.contact-path p { color: var(--product-muted); font-size: .93rem; margin-block: .5rem .85rem; }
+.contact-path a { font-size: .88rem; font-weight: 650; }
+.contact-public-note { font-size: .78rem; color: var(--product-muted); margin-block-start: 1rem; }
+.contact-bottom { display: flex; justify-content: space-between; gap: 1rem; border-block-start: 1px solid var(--product-border); padding-block: 1.5rem; margin-block-start: 3.5rem; font-size: .9rem; }
+.contact-bottom p { color: var(--product-muted); }
+@media (max-width: 700px) { .contact-layout { grid-template-columns: 1fr; } .contact-intro { margin-block-end: 2rem; } .contact-bottom { flex-wrap: wrap; } .product-header-inner { flex-wrap: wrap; padding-block: .8rem; } .product-nav { order: 3; width: 100%; justify-content: center; } .product-actions { margin-inline-start: auto; } }
