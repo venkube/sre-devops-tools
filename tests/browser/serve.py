@@ -3,6 +3,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 PREFIX = "/projects/eks-compatibility-explorer/"
@@ -17,6 +18,10 @@ class ProjectHandler(SimpleHTTPRequestHandler):
             self.send_error(404, "Outside the project URL")
             return None
         self.path = "/" + self.path[len(PREFIX):]
+        request_path = urlsplit(self.path).path
+        candidate = Path(self.directory).joinpath(request_path.lstrip("/"))
+        if not candidate.is_file() and not candidate.is_dir():
+            self.path = "/404.html"
         return super().send_head()
 
 

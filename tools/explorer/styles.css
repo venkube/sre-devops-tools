@@ -163,11 +163,6 @@ button:disabled, select:disabled, input:disabled { cursor: default; }
 .copy-icon, .copy-icon::before { width: .57rem; height: .67rem; display: block; border: 1px solid currentColor; border-radius: 2px; }
 .copy-icon { position: relative; margin-inline: .15rem .02rem; }
 .copy-icon::before { content: ""; position: absolute; inset: -.26rem auto auto -.25rem; border-block-end: 0; border-inline-end: 0; }
-.theme-button { inline-size: 2.3rem; padding: 0; }
-.theme-icon { font-size: 1.16rem; font-weight: 700; line-height: 1; }
-.theme-sun, [data-theme="dark"] .theme-moon { display: none; }
-[data-theme="dark"] .theme-sun { display: inline; }
-
 .workspace-shell { position: relative; margin-block-start: -1.6rem; padding-block-end: 2rem; }
 .workbench-toolbar {
   display: flex;

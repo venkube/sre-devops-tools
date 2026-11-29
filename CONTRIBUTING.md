@@ -25,4 +25,4 @@ The browser suite serves the built site under a nested path and uses determinist
 
 ## Review refresh PRs
 
-Review each changed compatibility claim against its public source and scope. Review new EOL and EKS lifecycle dates, patch identifiers, and the retention window. Check whether source-commit updates changed the cited evidence, even when an automated diff reports the same resulting claim. Request changes or close the PR if evidence is ambiguous or incomplete. Merge the reviewed snapshot to `main` to publish through GitHub Pages.
+Review each changed compatibility claim against its public source and scope. Review new EOL and EKS lifecycle dates, patch identifiers, and the retention window. Check whether source-commit updates changed the cited evidence, even when an automated diff reports the same resulting claim. Request changes or close the PR if evidence is ambiguous or incomplete. Merge the reviewed snapshot to `main` after the `python` and `browser` CI jobs pass.

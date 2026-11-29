@@ -133,6 +133,31 @@ test('uses a smaller regular-weight oldest line and labels EOL in matching and o
   await expect(cell('sample-network', '1.36').locator('.matrix-latest')).toHaveText('4.0.1-rc.2+build.7');
 });
 
+test('provides canonical and social metadata for public routes', async ({ page }) => {
+  const routes = [
+    ['./', 'https://venkube.com/'],
+    ['./explorer/', 'https://venkube.com/explorer/'],
+    ['./tools/slo/', 'https://venkube.com/tools/slo/'],
+    ['./tools/kubectl/', 'https://venkube.com/tools/kubectl/'],
+    ['./tools/timezone/', 'https://venkube.com/tools/timezone/'],
+    ['./contact/', 'https://venkube.com/contact/'],
+  ];
+
+  for (const [route, canonical] of routes) {
+    await page.goto(route);
+    await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+  }
+});
+
+test('shows the branded 404 page for missing routes', async ({ page }) => {
+  await page.goto('./missing-page/');
+  await expect(page.getByRole('heading', { name: "We couldn't find that page.", exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Back to home', exact: true })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+});
+
 test('starts in a light theme and keeps the accessible dark-mode choice across reloads', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('./explorer/');
@@ -142,13 +167,38 @@ test('starts in a light theme and keeps the accessible dark-mode choice across r
   const light = await background();
   await toggle.focus();
   await page.keyboard.press('Space');
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  const lightModeToggle = page.getByRole('button', { name: 'Light mode', exact: true });
+  await expect(lightModeToggle).toHaveAttribute('aria-pressed', 'true');
   const dark = await background();
   expect(dark).not.toBe(light);
   await page.reload();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(lightModeToggle).toHaveAttribute('aria-pressed', 'true');
   expect(await background()).toBe(dark);
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await lightModeToggle.click();
+  await expect(page.getByRole('button', { name: 'Dark mode', exact: true })).toHaveAttribute('aria-pressed', 'false');
   expect(await background()).toBe(light);
+});
+
+test('shows the theme toggle in the shared header on every route', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(() => localStorage.removeItem('eks-compatibility-theme'));
+
+  for (const route of [
+    './',
+    './contact/',
+    './explorer/',
+    './tools/kubectl/',
+    './tools/slo/',
+    './tools/timezone/',
+  ]) {
+    await page.evaluate(() => localStorage.removeItem('eks-compatibility-theme'));
+    await page.goto(route);
+    const toggle = page.locator('.product-actions').getByRole('button', { name: 'Dark mode', exact: true });
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  }
+
+  await page.goto('./explorer/');
+  await expect(page.locator('.workbench-actions #theme-toggle')).toHaveCount(0);
 });

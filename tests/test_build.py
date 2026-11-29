@@ -16,8 +16,9 @@ class BuildTests(unittest.TestCase):
         self.source = Path(temporary.name) / "source"
         self.output = self.source / "public"
         self.source.mkdir()
-        for asset in ("index.html", "landing.css", "landing.js", "product.css"):
+        for asset in ("index.html", "landing.css", "landing.js", "product.css", "theme.js", "robots.txt", "sitemap.xml", "404.html"):
             (self.source / asset).write_text(asset, encoding="utf-8")
+        (self.source / "_headers").write_text("/* security headers */", encoding="utf-8")
         for tool in ("explorer", "kubectl", "timezone", "slo", "example"):
             directory = self.source / "tools" / tool
             directory.mkdir(parents=True)
@@ -38,6 +39,10 @@ class BuildTests(unittest.TestCase):
         build(self.source, self.output)
 
         self.assertTrue((self.output / ".nojekyll").is_file())
+        self.assertTrue((self.output / "_headers").is_file())
+        self.assertTrue((self.output / "robots.txt").is_file())
+        self.assertTrue((self.output / "sitemap.xml").is_file())
+        self.assertTrue((self.output / "404.html").is_file())
         self.assertTrue((self.output / "index.html").is_file())
         for asset in ("index.html", "contact.css", "contact.js"):
             self.assertTrue((self.output / "contact" / asset).is_file())

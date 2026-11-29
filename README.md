@@ -73,18 +73,23 @@ The AWS-managed add-on sources list builds for the versions covered by their tab
 | `scripts/` | Source adapters, snapshot generation and validation, and static assembly. |
 | `tests/` | Offline Python fixtures and Playwright browser tests. |
 | `public/` | Generated deployment. The build maps the Explorer to `explorer/` and also serves its snapshot at `matrix.json` for existing consumers. |
-| `.github/workflows/` | Tests, scheduled snapshot review PRs, and GitHub Pages deployment. |
+| `.github/workflows/` | Tests, scheduled snapshot review PRs, and repository automation. |
 
 To add a tool, create `tools/<name>/index.html`, keep its browser assets in the same directory, and add a catalog link in the root `index.html`. The build publishes it at `tools/<name>/`. Reference the shared stylesheet as `../../product.css` from the tool’s index and use relative URLs for tool assets and navigation. Include browser tests for the new route and its interactions.
 
-## Publish on GitHub Pages
+## Publish with Cloudflare Pages
 
-1. Create a public GitHub repository and replace `[COPYRIGHT OWNER]` in `LICENSE`. Use `main` for the publishing branch.
-2. Push the source and checked-in `tools/explorer/matrix.json`.
-3. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Run **Deploy GitHub Pages** manually for the first deployment, or push to `main`.
-4. Open the Pages URL reported by the deployment job. The landing page is at the project URL. The tool routes listed above and their relative assets work beneath the repository’s URL prefix. The Explorer source link derives from that URL on `github.io` project sites. Update the repository links in the landing and tool pages when publishing under a different repository or custom domain.
+GitHub Pages publishing is not used. Cloudflare Pages should build directly from the repository and run the static build:
 
-From an unpacked source copy, push the project to your new empty repository and dispatch the Pages workflow after enabling GitHub Actions as the Pages source.
+```text
+Build command: python3 scripts/build.py
+Build output directory: public
+Root directory: /
+```
+
+After connecting the repository, deploy only through the Cloudflare Pages project. The `public/` directory is generated and not committed.
+
+GitHub Actions CI runs offline Python tests and the Playwright browser suite on every branch push and on pull requests targeting `main`. To require CI before merging, configure a `main` branch ruleset or branch protection rule that requires the `ci-success` job.
 
 ```sh
 git init -b main
@@ -92,7 +97,6 @@ git add .
 git commit -m "Add EKS Compatibility Explorer"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
-gh workflow run pages.yml --ref main
 ```
 
 The weekly refresh workflow fetches sources in a read-only job and uses a separate job to propose snapshot changes on `automation/refresh-snapshot`. Under **Settings → Actions → General**, enable **Allow GitHub Actions to create and approve pull requests** if your repository policy permits it. Only merge after reviewing the evidence and running the normal checks. GitHub can require maintainer approval to run PR checks on automation-created PRs. The same refresh and review process works manually by running the generator and opening a PR. Viewing the site and generating snapshots use public data and require no production secrets.
