@@ -142,14 +142,15 @@ test('starts in a light theme and keeps the accessible dark-mode choice across r
   const light = await background();
   await toggle.focus();
   await page.keyboard.press('Space');
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  const lightModeToggle = page.getByRole('button', { name: 'Light mode', exact: true });
+  await expect(lightModeToggle).toHaveAttribute('aria-pressed', 'true');
   const dark = await background();
   expect(dark).not.toBe(light);
   await page.reload();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(lightModeToggle).toHaveAttribute('aria-pressed', 'true');
   expect(await background()).toBe(dark);
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await lightModeToggle.click();
+  await expect(page.getByRole('button', { name: 'Dark mode', exact: true })).toHaveAttribute('aria-pressed', 'false');
   expect(await background()).toBe(light);
 });
 

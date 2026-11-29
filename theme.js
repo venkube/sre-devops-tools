@@ -39,6 +39,6 @@ if (actions && !document.getElementById("theme-toggle")) {
             // Theme switching still works when the browser blocks storage.
         }
     });
-    setTheme(document.documentElement.dataset.theme);
     actions.prepend(toggle);
+    setTheme(document.documentElement.dataset.theme);
 }
