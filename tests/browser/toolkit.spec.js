@@ -42,7 +42,7 @@ test('shows published releases and links from VenKube to both Explorer views', a
   await followLandingAnchor(page, footer.getByRole('link', { name: 'About', exact: true }), 'about');
   await followLandingAnchor(page, footer.getByRole('link', { name: 'Contact us', exact: true }), 'contact');
   await expect(footer.getByRole('link', { name: 'GitHub Issues', exact: true })).toHaveAttribute(
-    'href', 'https://github.com/venmad/eks-compatibility-explorer/issues',
+    'href', 'https://github.com/venkube/sre-devops-tools/issues',
   );
   await followLandingAnchor(page, footer.getByRole('link', { name: 'Tools', exact: true }), 'tools');
   await footer.getByRole('link', { name: 'Home', exact: true }).click();
