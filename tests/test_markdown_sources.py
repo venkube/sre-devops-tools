@@ -2,7 +2,8 @@
 
 import unittest
 
-from scripts.extractors.markdown_sources import parse_markdown_records
+from scripts.extractors.markdown_sources import flux_compatibility, parse_markdown_records
+from scripts.generate_matrix import _claim_for_version, _release_ranges, parse_range
 
 
 EVIDENCE_URL = "https://example.org/source"
@@ -23,6 +24,63 @@ def records(adapter, document, *tags):
 
 
 class MarkdownSourceTests(unittest.TestCase):
+    def test_flux_keeps_patch_minimums_scoped_to_the_named_minors(self):
+        document = """This release is compatible with the following Kubernetes versions:
+
+| Kubernetes version | Minimum required |
+|---|---|
+| \x601.35\x60 | \x60>= 1.34.0\x60 |
+| \x601.36\x60 | \x60>= 1.36.1\x60 |
+"""
+        compatibility = parse_range(flux_compatibility(document))
+        for version in ("1.35", "1.36.1", "1.36.9"):
+            self.assertTrue(compatibility.matches(version), version)
+        for version in ("1.34", "1.36", "1.36.0", "1.37"):
+            self.assertFalse(compatibility.matches(version), version)
+
+    def test_cloudnative_pg_keeps_tested_but_unsupported_versions_out_of_support(self):
+        document = """## Support status of CloudNativePG releases
+
+| Version | Currently supported | Release date | End of life | Supported Kubernetes versions | Tested, but not supported | Supported Postgres versions |
+|---|---|---|---|---|---|---|
+| 1.30.x | Yes | 29 Jun 2026 | ~ Mar 2027 | 1.34, 1.35, 1.36 | 1.37 | 15 - 18 |
+
+## Old releases
+
+| Version | Release date | End of life | Supported Kubernetes versions |
+|---|---|---|---|
+| 1.29.x | March 31, 2026 | September 29, 2026 | 1.33, 1.34, 1.35 |
+"""
+        releases = records("cloudnative-pg", document, "v1.30.1", "v1.29.2")
+        self.assertEqual(releases["1.30"]["statedKubernetesRange"], "1.34 or 1.35 or 1.36")
+        self.assertEqual(releases["1.29"]["eolDate"], "2026-09-29")
+
+    def test_velero_does_not_turn_patch_tests_into_minor_tests(self):
+        document = """### Velero compatibility matrix
+
+| Velero version | Expected Kubernetes version compatibility | Tested on Kubernetes version |
+|---|---|---|
+| 1.19 | 1.18-latest | 1.35.4, 1.36.5, and 1.37.1 |
+"""
+        release = records("velero", document, "v1.19.0")["1.19"]
+        release["overrides"] = {}
+        ranges = _release_ranges(release, "Velero")
+        self.assertEqual(_claim_for_version(release, "1.36", ranges), "stated")
+        self.assertEqual(_claim_for_version(release, "1.36.5", ranges), "tested")
+        self.assertEqual(_claim_for_version(release, "1.17", ranges), "needs-review")
+
+    def test_opentelemetry_does_not_extend_patch_evidence_to_other_patches(self):
+        document = """## Compatibility matrix
+
+| OpenTelemetry Operator | Kubernetes | Cert-Manager | Prometheus-Operator |
+|---|---|---|---|
+| v0.164.0 | v1.25 to v1.37 | v1 | v0.94.2 |
+| v0.163.0 | v1.25 to v1.37 | v1 | v0.94.2 |
+"""
+        releases = records("opentelemetry-operator", document, "v0.164.1", "v0.163.0")
+        self.assertNotIn("0.164", releases)
+        self.assertEqual(releases["0.163"]["statedKubernetesRange"], "v1.25 - v1.37")
+
     def test_metrics_server_keeps_ranges_and_caveat(self):
         document = """### Compatibility Matrix
 

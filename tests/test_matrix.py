@@ -137,6 +137,17 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(set(result), {f"1.{minor}" for minor in range(4, 12)})
         self.assertEqual(result["1.11"]["latest"], "1.11.7")
 
+    def test_release_window_keeps_older_evidence_for_a_missing_eks_version(self):
+        base = self.upstream["components"]["fixture-component"][1]
+        self.upstream["components"]["fixture-component"] = [
+            {**base, "line": f"1.{minor}", "latest": f"1.{minor}.0",
+             "kubernetesRange": "1.35" if minor >= 3 else "1.31"}
+            for minor in range(1, 11)
+        ]
+        result = by_line(self.build())
+        self.assertEqual(result["1.2"]["compatibility"]["1.31"], base["claim"])
+        self.assertNotIn("1.1", result)
+
     def test_override_is_version_specific_and_preserves_lifecycle(self):
         self.config["overrides"] = [{
             "componentId": "fixture-component",

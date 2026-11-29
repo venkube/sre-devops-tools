@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 SCHEMA_VERSION = 1
 MAX_RELEASE_LINES = 8
+MAX_KARPENTER_ARCHIVE_LINES = 4
 CLAIMS = {"tested", "stated", "needs-review"}
 LIFECYCLES = {"active", "end-of-life", "unknown"}
 EKS_VERSION = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\Z")

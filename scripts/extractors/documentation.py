@@ -5,7 +5,7 @@ import re
 
 from .parsing import (
     MINOR, SourceError, html_document, minor_key, release_record, reported_date,
-    require_table, table_rows, tables_with_header, version_key,
+    parse_text, require_table, table_rows, tables_with_header, version_key,
 )
 
 
@@ -30,6 +30,33 @@ def _require_version_list(value):
 
 def parse_aws_addon(content, evidence_url, header):
     rows = require_table(html_document(content), ("Kubernetes version", header))
+    return _aws_addon_records(rows, evidence_url)
+
+
+def parse_aws_addon_archive(content, evidence_url, header, commit):
+    """Read the managed add-on table from a pinned AWS docs revision."""
+    expected = ("Kubernetes version", header)
+    tables = []
+    for body in re.findall(r"(?ms)^\|===\s*\n(.*?)^\|===\s*$", parse_text(content)):
+        rows = [
+            tuple(cell.replace("\x60", "").strip() for cell in line.strip()[1:].split("|"))
+            for line in body.splitlines() if line.strip().startswith("|")
+        ]
+        if rows and rows[0] == expected:
+            tables.append(rows[1:])
+    if len(tables) != 1 or not tables[0] or any(len(row) != 2 for row in tables[0]):
+        raise SourceError(f"Expected one archived managed add-on table at {evidence_url}")
+    records = _aws_addon_records(tables[0], evidence_url)
+    for record in records:
+        record["sourceCommit"] = commit
+        record["caveat"] = (
+            "AWS listed this managed add-on build in archived documentation. "
+            "Check current availability before installing."
+        )
+    return records
+
+
+def _aws_addon_records(rows, evidence_url):
     versions_by_build = {}
     seen = set()
     for version, build in rows:
@@ -216,10 +243,9 @@ def parse_calico(content, evidence_url, line, metadata):
     return release_record(line, metadata, evidence_url, label, "tested")
 
 
-def parse_karpenter(content, evidence_url, metadata, retained_lines):
-    document = html_document(content)
+def _karpenter_requirements(document):
     candidates = [table_rows(table) for table in document.descendants("table")]
-    matrices = [rows for rows in candidates if rows and rows[0][0] == "Kubernetes"]
+    matrices = [rows for rows in candidates if rows and rows[0][0].casefold() == "kubernetes"]
     if len(matrices) != 1:
         raise SourceError("Expected one Karpenter Kubernetes compatibility matrix")
     matrix = matrices[0]
@@ -239,6 +265,51 @@ def parse_karpenter(content, evidence_url, metadata, retained_lines):
             requirements[version] = (requirement, None, version_key(only_line[1]))
         else:
             raise SourceError(f"Unexpected Karpenter release constraint: {requirement!r}")
+    return requirements
+
+
+def _karpenter_matches(requirements, patch):
+    return [
+        (version, label)
+        for version, (label, minimum, only_line) in requirements.items()
+        if (minimum is not None and patch >= minimum) or patch[:2] == only_line
+    ]
+
+
+def parse_karpenter_archive(content, evidence_url, archive_line, versions, missing_versions):
+    """Return the documented older release lines and a builder for their evidence."""
+    requirements = _karpenter_requirements(html_document(content))
+    requirements = {version: rule for version, rule in requirements.items() if version in versions}
+    needed = {
+        ".".join(map(str, (minimum or only_line)[:2]))
+        for version, (_, minimum, only_line) in requirements.items()
+        if version in missing_versions
+    }
+    if not needed:
+        return needed, None
+    needed.add(archive_line)
+
+    def build(metadata):
+        records = []
+        for line in sorted(needed, key=version_key, reverse=True):
+            release = metadata[line]
+            matches = _karpenter_matches(requirements, version_key(release["latest"]))
+            if not matches:
+                raise SourceError(f"Archived Karpenter requirements cover no EKS versions for {line}")
+            scope = ", ".join(version for version, _ in matches)
+            thresholds = " ".join(f"Kubernetes {version} requires Karpenter {label}." for version, label in matches)
+            records.append(release_record(
+                f"v{line}.x", release, evidence_url, scope, "stated", lifecycle="end-of-life",
+                caveat=f"Historical compatibility from Karpenter's archived documentation. {thresholds}",
+            ))
+        return records
+
+    return needed, build
+
+
+def parse_karpenter(content, evidence_url, metadata, retained_lines):
+    document = html_document(content)
+    requirements = _karpenter_requirements(document)
     current_lts = {
         minor_key(_require_label(line, rf"v?{MINOR}")): reported_date(end, optional=True)
         for line, _, end in require_table(document, ("Version", "Released", "EOL"))
@@ -251,11 +322,7 @@ def parse_karpenter(content, evidence_url, metadata, retained_lines):
     for index, line in enumerate(selected):
         release = metadata[line]
         patch = version_key(release["latest"])
-        matches = [
-            (version, label)
-            for version, (label, minimum, only_line) in requirements.items()
-            if (minimum is not None and patch >= minimum) or patch[:2] == only_line
-        ]
+        matches = _karpenter_matches(requirements, patch)
         scope = ", ".join(version for version, _ in matches) or None
         caveat = (". ".join(f"Kubernetes {version} requires Karpenter {label}" for version, label in matches) + "."
                   if matches else "No row covers this release in Karpenter's current Kubernetes matrix.")

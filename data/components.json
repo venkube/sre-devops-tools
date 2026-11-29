@@ -61,7 +61,13 @@
       "name": "Amazon EKS CoreDNS add-on versions",
       "url": "https://docs.aws.amazon.com/eks/latest/userguide/managing-coredns.html#coredns-versions"
     },
-    "tableHeader": "CoreDNS version"
+    "tableHeader": "CoreDNS version",
+    "archivePath": "latest/ug/networking/managing-coredns.adoc",
+    "archiveCommits": {
+      "1.30": "d9f0088f178e7bb6de3bc1a231b51cd590c38c2c",
+      "1.29": "5038181f70134ffbb4ca64485a8d7e3c0528e495",
+      "1.28": "5c41f1b15a7f89a3a4725f22b4aabd9d5abbef6e"
+    }
   },
   {
     "id": "kube-proxy",
@@ -72,7 +78,13 @@
       "name": "Amazon EKS kube-proxy add-on versions",
       "url": "https://docs.aws.amazon.com/eks/latest/userguide/managing-kube-proxy.html#kube-proxy-versions"
     },
-    "tableHeader": "kube-proxy version"
+    "tableHeader": "kube-proxy version",
+    "archivePath": "latest/ug/networking/managing-kube-proxy.adoc",
+    "archiveCommits": {
+      "1.30": "d9f0088f178e7bb6de3bc1a231b51cd590c38c2c",
+      "1.29": "5038181f70134ffbb4ca64485a8d7e3c0528e495",
+      "1.28": "5c41f1b15a7f89a3a4725f22b4aabd9d5abbef6e"
+    }
   },
   {
     "id": "cert-manager",
@@ -169,7 +181,13 @@
       "name": "Amazon EKS Amazon VPC CNI add-on versions",
       "url": "https://docs.aws.amazon.com/eks/latest/userguide/managing-vpc-cni.html#vpc-cni-latest-available-version"
     },
-    "tableHeader": "Amazon EKS type of VPC CNI version"
+    "tableHeader": "Amazon EKS type of VPC CNI version",
+    "archivePath": "latest/ug/networking/managing-vpc-cni.adoc",
+    "archiveCommits": {
+      "1.30": "d9f0088f178e7bb6de3bc1a231b51cd590c38c2c",
+      "1.29": "5038181f70134ffbb4ca64485a8d7e3c0528e495",
+      "1.28": "5c41f1b15a7f89a3a4725f22b4aabd9d5abbef6e"
+    }
   },
   {
     "id": "aws-load-balancer-controller",
@@ -216,6 +234,11 @@
       "name": "Karpenter compatibility and support policy",
       "url": "https://karpenter.sh/docs/upgrading/compatibility/#compatibility-matrix"
     },
+    "archiveSource": {
+      "name": "Karpenter v1.0 archived compatibility matrix",
+      "url": "https://karpenter.sh/v1.0/upgrading/compatibility/#compatibility-matrix",
+      "line": "1.0"
+    },
     "metadata": {
       "name": "Karpenter AWS provider published releases (GitHub API)",
       "url": "https://api.github.com/repos/aws/karpenter-provider-aws/releases?per_page=100",
@@ -247,6 +270,12 @@
     "name": "kube-state-metrics",
     "category": "Observability",
     "adapter": "kube-state-metrics",
+    "compatibilityArchives": [
+      {
+        "name": "kube-state-metrics v2.15 compatibility",
+        "url": "https://github.com/kubernetes/kube-state-metrics/blob/4a585c91beffdbd1378833ce5f102b401e7e57c5/README.md#compatibility-matrix"
+      }
+    ],
     "source": {
       "name": "kube-state-metrics upstream documentation",
       "url": "https://github.com/kubernetes/kube-state-metrics/blob/main/README.md#compatibility-matrix"
@@ -261,5 +290,177 @@
       "url": "https://api.github.com/repos/kubernetes/kube-state-metrics/commits?sha=main&path=README.md&per_page=1"
     },
     "rawUrl": "https://raw.githubusercontent.com/kubernetes/kube-state-metrics/{commit}/README.md"
+  },
+  {
+    "id": "envoy-gateway",
+    "name": "Envoy Gateway",
+    "category": "Networking",
+    "adapter": "envoy-gateway",
+    "source": {
+      "name": "Envoy Gateway upstream compatibility",
+      "url": "https://github.com/envoyproxy/gateway/blob/main/site/content/en/news/releases/matrix.md"
+    },
+    "metadata": {
+      "name": "Envoy Gateway published releases (GitHub API)",
+      "url": "https://api.github.com/repos/envoyproxy/gateway/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "Envoy Gateway documentation commit (GitHub API)",
+      "url": "https://api.github.com/repos/envoyproxy/gateway/commits?sha=main&path=site/content/en/news/releases/matrix.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/envoyproxy/gateway/{commit}/site/content/en/news/releases/matrix.md"
+  },
+  {
+    "id": "external-secrets",
+    "name": "External Secrets Operator",
+    "category": "Cluster infrastructure",
+    "adapter": "external-secrets",
+    "source": {
+      "name": "External Secrets Operator upstream compatibility",
+      "url": "https://github.com/external-secrets/external-secrets/blob/main/docs/introduction/stability-support.md#supported-versions"
+    },
+    "metadata": {
+      "name": "External Secrets Operator published releases (GitHub API)",
+      "url": "https://api.github.com/repos/external-secrets/external-secrets/releases?per_page=100",
+      "type": "releases",
+      "pages": 2
+    },
+    "commitSource": {
+      "name": "External Secrets Operator documentation commit (GitHub API)",
+      "url": "https://api.github.com/repos/external-secrets/external-secrets/commits?sha=main&path=docs/introduction/stability-support.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/external-secrets/external-secrets/{commit}/docs/introduction/stability-support.md"
+  },
+  {
+    "id": "opentelemetry-operator",
+    "name": "OpenTelemetry Operator",
+    "category": "Observability",
+    "adapter": "opentelemetry-operator",
+    "source": {
+      "name": "OpenTelemetry Operator upstream compatibility",
+      "url": "https://github.com/open-telemetry/opentelemetry-operator/blob/main/docs/getting-started/compatibility.md#compatibility-matrix"
+    },
+    "metadata": {
+      "name": "OpenTelemetry Operator published releases (GitHub API)",
+      "url": "https://api.github.com/repos/open-telemetry/opentelemetry-operator/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "OpenTelemetry Operator documentation commit (GitHub API)",
+      "url": "https://api.github.com/repos/open-telemetry/opentelemetry-operator/commits?sha=main&path=docs/getting-started/compatibility.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-operator/{commit}/docs/getting-started/compatibility.md"
+  },
+  {
+    "id": "velero",
+    "name": "Velero",
+    "category": "Backup and storage",
+    "adapter": "velero",
+    "source": {
+      "name": "Velero upstream compatibility",
+      "url": "https://github.com/velero-io/velero/blob/main/README.md#velero-compatibility-matrix"
+    },
+    "metadata": {
+      "name": "Velero published releases (GitHub API)",
+      "url": "https://api.github.com/repos/velero-io/velero/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "Velero documentation commit (GitHub API)",
+      "url": "https://api.github.com/repos/velero-io/velero/commits?sha=main&path=README.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/velero-io/velero/{commit}/README.md"
+  },
+  {
+    "id": "flux",
+    "name": "Flux",
+    "category": "Delivery",
+    "adapter": "flux",
+    "source": {
+      "name": "Flux upstream compatibility",
+      "url": "https://github.com/fluxcd/flux2/releases"
+    },
+    "metadata": {
+      "name": "Flux published releases (GitHub API)",
+      "url": "https://api.github.com/repos/fluxcd/flux2/releases?per_page=100",
+      "type": "releases"
+    }
+  },
+  {
+    "id": "kube-prometheus",
+    "name": "kube-prometheus",
+    "category": "Observability",
+    "adapter": "kube-prometheus",
+    "compatibilityArchives": [
+      {
+        "name": "kube-prometheus v0.15 compatibility",
+        "url": "https://github.com/prometheus-operator/kube-prometheus/blob/68444c6b63b032a8761da09182ef63d89cc65cd5/README.md#compatibility"
+      },
+      {
+        "name": "kube-prometheus v0.16 compatibility",
+        "url": "https://github.com/prometheus-operator/kube-prometheus/blob/7cf9c66d984c5f332e9ee22d03a7b09949dc8b20/README.md#compatibility"
+      }
+    ],
+    "source": {
+      "name": "kube-prometheus upstream compatibility",
+      "url": "https://github.com/prometheus-operator/kube-prometheus/blob/main/README.md#compatibility"
+    },
+    "metadata": {
+      "name": "kube-prometheus published releases (GitHub API)",
+      "url": "https://api.github.com/repos/prometheus-operator/kube-prometheus/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "kube-prometheus documentation commit history (GitHub API)",
+      "url": "https://api.github.com/repos/prometheus-operator/kube-prometheus/commits?sha=main&path=README.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/prometheus-operator/kube-prometheus/{commit}/README.md"
+  },
+  {
+    "id": "kyverno",
+    "name": "Kyverno",
+    "category": "Security and policy",
+    "adapter": "kyverno",
+    "compatibilityArchives": [
+      {
+        "name": "Kyverno archived installation compatibility",
+        "url": "https://github.com/kyverno/website/blob/1a1048db166b852b02f48ad08606bec5036fe8ba/content/en/docs/installation/_index.md#compatibility-matrix"
+      }
+    ],
+    "source": {
+      "name": "Kyverno upstream compatibility",
+      "url": "https://github.com/kyverno/website/blob/main/src/content/docs/docs/installation/releases.md#community-patch-support"
+    },
+    "metadata": {
+      "name": "Kyverno published releases (GitHub API)",
+      "url": "https://api.github.com/repos/kyverno/kyverno/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "Kyverno documentation commit history (GitHub API)",
+      "url": "https://api.github.com/repos/kyverno/website/commits?sha=main&path=src/content/docs/docs/installation/releases.md&per_page=12"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/kyverno/website/{commit}/src/content/docs/docs/installation/releases.md"
+  },
+  {
+    "id": "cloudnative-pg",
+    "name": "CloudNativePG",
+    "category": "Backup and storage",
+    "adapter": "cloudnative-pg",
+    "source": {
+      "name": "CloudNativePG upstream compatibility",
+      "url": "https://github.com/cloudnative-pg/cloudnative-pg/blob/main/docs/src/supported_releases.md#support-status-of-cloudnativepg-releases"
+    },
+    "metadata": {
+      "name": "CloudNativePG published releases (GitHub API)",
+      "url": "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "CloudNativePG documentation commit history (GitHub API)",
+      "url": "https://api.github.com/repos/cloudnative-pg/cloudnative-pg/commits?sha=main&path=docs/src/supported_releases.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/{commit}/docs/src/supported_releases.md"
   }
 ]
