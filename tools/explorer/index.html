@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="An engineering reference for published Kubernetes-component compatibility evidence across Amazon EKS versions.">
+  <title>EKS Compatibility Explorer</title>
+  <link rel="stylesheet" href="../product.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workbench">Skip to compatibility explorer</a>
+  <header class="product-header">
+    <div class="product-header-inner">
+      <a class="product-wordmark" href="../">
+        <span class="product-mark" aria-hidden="true"></span>
+        VenKube
+      </a>
+      <nav class="product-nav" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../#tools">Tools</a>
+        <a href="../#about">About</a>
+        <a href="./" aria-current="page">Compatibility Explorer</a>
+      </nav>
+      <div class="product-actions">
+        <a id="source-repository" class="product-button" href="https://github.com/venmad/eks-compatibility-explorer"
+          aria-label="Source repository on GitHub">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="explorer-hero" aria-labelledby="explorer-title">
+      <div class="product-shell explorer-hero-inner">
+        <div class="explorer-intro">
+          <h1 id="explorer-title">EKS Compatibility Explorer</h1>
+          <p class="tagline">Published compatibility evidence by EKS version.</p>
+        </div>
+        <div class="explorer-snapshot">
+          <span id="snapshot-date" class="snapshot-date">Loading snapshot…</span>
+          <p class="snapshot-notice"><span class="info-icon" aria-hidden="true">i</span>Generated snapshot—not deployment approval.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="workbench" class="product-shell workspace-shell" tabindex="-1">
+      <div class="workbench-toolbar">
+        <div class="segmented" role="group" aria-label="Explorer view">
+          <button id="view-cluster" type="button" aria-pressed="true" aria-controls="cluster-view">Cluster view</button>
+          <button id="view-matrix" type="button" aria-pressed="false" aria-controls="matrix-view">Full matrix</button>
+        </div>
+        <div class="workbench-actions">
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          <button id="copy-markdown" class="button copy-button" type="button" disabled>
+            <span class="copy-icon" aria-hidden="true"></span>Copy Markdown
+          </button>
+          <button id="theme-toggle" class="button theme-button" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+            <span class="theme-icon theme-moon" aria-hidden="true">☾</span><span class="theme-icon theme-sun" aria-hidden="true">☼</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="copy-error" class="banner banner-error" role="alert" hidden></div>
+      <div id="data-error" class="banner banner-error" role="alert" hidden></div>
+      <noscript><p class="banner banner-error">Enable JavaScript to load the compatibility snapshot and use the explorer.</p></noscript>
+
+      <section class="control-panel" aria-label="EKS version and support dates">
+        <div class="selection-line">
+          <div class="field version-field">
+            <label for="eks-select">EKS version</label>
+            <select id="eks-select" disabled></select>
+          </div>
+          <div id="eks-lifecycle" class="eks-lifecycle" aria-live="polite"></div>
+          <div id="comparison-control" class="field comparison-field">
+            <label for="comparison-select">Compare with</label>
+            <select id="comparison-select" disabled>
+              <option value="">None</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section id="readiness-control" class="readiness-control" aria-label="Readiness filters">
+        <p class="filter-context">Readiness filters apply to the selected EKS version.</p>
+        <div id="readiness-filters" class="readiness-filters" role="group" aria-label="Filter by evidence and release lifecycle"></div>
+      </section>
+
+      <div class="filter-toolbar" role="group" aria-label="Filter components">
+        <div class="field search-field">
+          <label for="component-search">Search components</label>
+          <div class="search-input">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="component-search" type="search" autocomplete="off" placeholder="Component name" disabled>
+          </div>
+        </div>
+        <div class="field category-field">
+          <label for="category-select">Category</label>
+          <select id="category-select" disabled>
+            <option value="">All categories</option>
+          </select>
+        </div>
+      </div>
+
+      <section id="cluster-view" aria-label="Cluster view">
+        <div id="cluster-results" class="cluster-results" role="region" aria-label="Component compatibility results" tabindex="0"></div>
+      </section>
+
+      <section id="matrix-view" aria-label="Full matrix" hidden>
+        <div class="matrix-toolbar">
+          <p class="matrix-note">Oldest means the oldest recorded compatible line—not a guaranteed support minimum.</p>
+          <div class="matrix-navigation" role="group" aria-label="Scroll through EKS versions">
+            <button id="earlier-versions" class="button" type="button" aria-controls="matrix-scroll" disabled><span class="chevron chevron-left" aria-hidden="true"></span>Earlier versions</button>
+            <button id="later-versions" class="button" type="button" aria-controls="matrix-scroll" disabled>Later versions<span class="chevron chevron-right" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div id="matrix-scroll" class="matrix-scroll" role="region" aria-label="Compatibility across published EKS versions" tabindex="0">
+          <div id="matrix-results" class="matrix-results"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="evidence-dialog" class="evidence-dialog" aria-labelledby="evidence-title">
+    <div class="evidence-header">
+      <h2 id="evidence-title">Compatibility evidence</h2>
+      <button id="close-evidence" class="button close-button" type="button" aria-label="Close evidence" title="Close evidence" autofocus>
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div id="evidence-content" class="evidence-content"></div>
+  </dialog>
+</body>
+</html>

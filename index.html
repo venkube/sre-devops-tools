@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VenKube is an open-source toolkit for everyday DevOps work. Check EKS compatibility, calculate SLO error budgets, find kubectl commands, and convert UTC timestamps.">
+  <title>VenKube | Open-source DevOps tools</title>
+  <link rel="stylesheet" href="./product.css">
+  <link rel="stylesheet" href="./landing.css">
+  <script type="module" src="./landing.js"></script>
+</head>
+<body class="landing-page">
+  <a class="landing-skip-link" href="#main">Skip to content</a>
+  <header class="product-header">
+    <div class="product-header-inner">
+      <a class="product-wordmark" href="./"><span class="product-mark" aria-hidden="true"></span>VenKube</a>
+      <nav class="product-nav" aria-label="Main navigation">
+        <a href="./" aria-current="page">Home</a>
+        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="product-actions">
+        <a class="product-button" href="https://github.com/venmad/eks-compatibility-explorer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="landing-hero" aria-labelledby="hero-title">
+      <div class="product-shell landing-hero-inner">
+        <div class="landing-hero-copy">
+          <h1 id="hero-title">Practical tools for <span>everyday DevOps.</span></h1>
+          <p>Check EKS compatibility, calculate error budgets, find kubectl commands, and convert UTC timestamps.</p>
+          <a class="product-button product-button-primary" href="#tools">Browse tools</a>
+        </div>
+
+        <figure class="landing-calendar" aria-labelledby="landing-calendar-title">
+          <figcaption id="landing-calendar-title">Recent Amazon EKS releases</figcaption>
+          <p id="landing-calendar-status" class="landing-calendar-status" role="status"></p>
+          <ul id="landing-releases" class="landing-releases" hidden></ul>
+          <noscript><p class="landing-calendar-status">See the AWS release calendar for release dates.</p></noscript>
+          <a href="https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html#kubernetes-release-calendar">AWS release calendar</a>
+        </figure>
+      </div>
+    </section>
+
+    <section id="tools" class="landing-tools" aria-labelledby="tools-title">
+      <div class="product-shell">
+        <h2 id="tools-title">Available tools</h2>
+        <ul class="landing-tool-list">
+          <li>
+            <article class="landing-tool" aria-labelledby="matrix-title">
+              <span class="landing-tool-icon landing-tool-icon-matrix" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <div class="landing-tool-copy">
+                <h3 id="matrix-title">EKS Compatibility Matrix</h3>
+                <p>See which component releases have published support for your EKS version. Compare upgrade targets and follow the upstream evidence.</p>
+              </div>
+              <div class="landing-tool-actions">
+                <a class="product-button product-button-primary" href="./explorer/?view=matrix">View full matrix</a>
+                <a class="landing-text-link" href="./explorer/">Open Explorer</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="landing-tool" aria-labelledby="slo-title">
+              <span class="landing-tool-icon" aria-hidden="true"><b>%</b></span>
+              <div class="landing-tool-copy">
+                <h3 id="slo-title">SLO and Error Budget Calculator</h3>
+                <p>Calculate allowed downtime or failed requests, remaining error budget, and burn rate for your SLO.</p>
+              </div>
+              <div class="landing-tool-actions">
+                <a class="product-button product-button-primary" href="./tools/slo/">Calculate error budget</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="landing-tool" aria-labelledby="kubectl-title">
+              <span class="landing-tool-icon landing-tool-icon-command" aria-hidden="true">&gt;_</span>
+              <div class="landing-tool-copy">
+                <h3 id="kubectl-title">Helpful kubectl commands</h3>
+                <p>Find and copy commands for inspecting workloads, reading logs, and checking Kubernetes events.</p>
+              </div>
+              <div class="landing-tool-actions">
+                <a class="product-button product-button-primary" href="./tools/kubectl/">Browse commands</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="landing-tool" aria-labelledby="timezone-title">
+              <span class="landing-tool-icon landing-tool-icon-time" aria-hidden="true"><i></i></span>
+              <div class="landing-tool-copy">
+                <h3 id="timezone-title">UTC to Timezone Converter</h3>
+                <p>Convert a UTC timestamp to another timezone with the correct local date and daylight saving offset.</p>
+              </div>
+              <div class="landing-tool-actions">
+                <a class="product-button product-button-primary" href="./tools/timezone/">Convert a time</a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="landing-about product-shell" aria-labelledby="about-title">
+      <h2 id="about-title">About VenKube</h2>
+      <div>
+        <p>VenKube is an open-source toolkit for DevOps and platform engineers. You can inspect how each utility works, verify the sources behind its results, and contribute fixes or new tools.</p>
+        <a class="landing-text-link" href="https://github.com/venmad/eks-compatibility-explorer/blob/main/CONTRIBUTING.md">How to contribute</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="product-shell">
+      <div class="landing-footer-main">
+        <a class="product-wordmark" href="./"><span class="product-mark" aria-hidden="true"></span>VenKube</a>
+        <nav aria-label="Footer navigation">
+          <a href="./">Home</a>
+          <a href="#tools">Tools</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact us</a>
+        </nav>
+        <section id="contact" class="landing-contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact us</h2>
+          <p>Report a problem, share feedback, or suggest a utility through <a href="https://github.com/venmad/eks-compatibility-explorer/issues">GitHub Issues</a>.</p>
+        </section>
+      </div>
+      <div class="landing-footer-license">
+        <a href="https://github.com/venmad/eks-compatibility-explorer/blob/main/LICENSE">MIT License</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

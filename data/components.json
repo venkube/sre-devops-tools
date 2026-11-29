@@ -1,0 +1,265 @@
+[
+  {
+    "id": "helm-3",
+    "name": "Helm 3",
+    "category": "Delivery",
+    "adapter": "helm",
+    "source": {
+      "name": "Helm 3 version support policy",
+      "url": "https://helm.sh/docs/v3/topics/version_skew/"
+    },
+    "metadata": {
+      "name": "Helm published releases (GitHub API)",
+      "url": "https://api.github.com/repos/helm/helm/releases?per_page=100",
+      "type": "releases"
+    },
+    "major": 3,
+    "supportSource": {
+      "name": "Helm 3 end-of-life schedule",
+      "url": "https://helm.sh/blog/helm-v3-end-of-life/"
+    }
+  },
+  {
+    "id": "helm-4",
+    "name": "Helm 4",
+    "category": "Delivery",
+    "adapter": "helm",
+    "source": {
+      "name": "Helm 4 version support policy",
+      "url": "https://helm.sh/docs/topics/version_skew/"
+    },
+    "metadata": {
+      "name": "Helm published releases (GitHub API)",
+      "url": "https://api.github.com/repos/helm/helm/releases?per_page=100",
+      "type": "releases"
+    },
+    "major": 4
+  },
+  {
+    "id": "argo-cd",
+    "name": "Argo CD",
+    "category": "Delivery",
+    "adapter": "argo-cd",
+    "source": {
+      "name": "Argo CD tested Kubernetes versions",
+      "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/installation/#tested-versions"
+    },
+    "metadata": {
+      "name": "Argo CD lifecycle (endoflife.date)",
+      "url": "https://endoflife.date/api/v1/products/argo-cd/",
+      "type": "lifecycle",
+      "product": "argo-cd"
+    },
+    "versionedUrl": "https://argo-cd.readthedocs.io/en/release-{line}/operator-manual/installation/#tested-versions"
+  },
+  {
+    "id": "coredns",
+    "name": "CoreDNS",
+    "category": "Cluster infrastructure",
+    "adapter": "aws-add-on",
+    "source": {
+      "name": "Amazon EKS CoreDNS add-on versions",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/managing-coredns.html#coredns-versions"
+    },
+    "tableHeader": "CoreDNS version"
+  },
+  {
+    "id": "kube-proxy",
+    "name": "kube-proxy",
+    "category": "Cluster infrastructure",
+    "adapter": "aws-add-on",
+    "source": {
+      "name": "Amazon EKS kube-proxy add-on versions",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/managing-kube-proxy.html#kube-proxy-versions"
+    },
+    "tableHeader": "kube-proxy version"
+  },
+  {
+    "id": "cert-manager",
+    "name": "cert-manager",
+    "category": "Cluster infrastructure",
+    "adapter": "cert-manager",
+    "source": {
+      "name": "cert-manager supported releases",
+      "url": "https://cert-manager.io/docs/releases/"
+    },
+    "metadata": {
+      "name": "cert-manager lifecycle (endoflife.date)",
+      "url": "https://endoflife.date/api/v1/products/cert-manager/",
+      "type": "lifecycle",
+      "product": "cert-manager"
+    }
+  },
+  {
+    "id": "istio",
+    "name": "Istio",
+    "category": "Networking",
+    "adapter": "istio",
+    "source": {
+      "name": "Istio supported releases",
+      "url": "https://istio.io/latest/docs/releases/supported-releases/"
+    },
+    "metadata": {
+      "name": "Istio lifecycle (endoflife.date)",
+      "url": "https://endoflife.date/api/v1/products/istio/",
+      "type": "lifecycle",
+      "product": "istio"
+    }
+  },
+  {
+    "id": "cilium",
+    "name": "Cilium",
+    "category": "Networking",
+    "adapter": "cilium",
+    "source": {
+      "name": "Cilium Kubernetes compatibility",
+      "url": "https://docs.cilium.io/en/stable/network/kubernetes/compatibility/"
+    },
+    "metadata": {
+      "name": "Cilium lifecycle (endoflife.date)",
+      "url": "https://endoflife.date/api/v1/products/cilium/",
+      "type": "lifecycle",
+      "product": "cilium"
+    },
+    "versionedUrl": "https://docs.cilium.io/en/v{line}/network/kubernetes/compatibility/"
+  },
+  {
+    "id": "calico",
+    "name": "Calico",
+    "category": "Networking",
+    "adapter": "calico",
+    "source": {
+      "name": "Calico Kubernetes system requirements",
+      "url": "https://docs.tigera.io/calico/latest/getting-started/kubernetes/requirements"
+    },
+    "metadata": {
+      "name": "Calico lifecycle (endoflife.date)",
+      "url": "https://endoflife.date/api/v1/products/calico/",
+      "type": "lifecycle",
+      "product": "calico"
+    },
+    "versionedUrl": "https://docs.tigera.io/calico/{line}/getting-started/kubernetes/requirements"
+  },
+  {
+    "id": "external-dns",
+    "name": "ExternalDNS",
+    "category": "Networking",
+    "adapter": "external-dns",
+    "source": {
+      "name": "ExternalDNS upstream documentation",
+      "url": "https://github.com/kubernetes-sigs/external-dns/blob/master/README.md#kubernetes-version-compatibility"
+    },
+    "metadata": {
+      "name": "ExternalDNS published releases (GitHub API)",
+      "url": "https://api.github.com/repos/kubernetes-sigs/external-dns/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "ExternalDNS documentation commit (GitHub API)",
+      "url": "https://api.github.com/repos/kubernetes-sigs/external-dns/commits?sha=master&path=README.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/kubernetes-sigs/external-dns/{commit}/README.md"
+  },
+  {
+    "id": "amazon-vpc-cni",
+    "name": "Amazon VPC CNI",
+    "category": "Networking",
+    "adapter": "aws-add-on",
+    "source": {
+      "name": "Amazon EKS Amazon VPC CNI add-on versions",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/managing-vpc-cni.html#vpc-cni-latest-available-version"
+    },
+    "tableHeader": "Amazon EKS type of VPC CNI version"
+  },
+  {
+    "id": "aws-load-balancer-controller",
+    "name": "AWS Load Balancer Controller",
+    "category": "Networking",
+    "adapter": "aws-load-balancer-controller",
+    "source": {
+      "name": "AWS Load Balancer Controller upstream documentation",
+      "url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/main/docs/deploy/installation.md#supported-kubernetes-versions"
+    },
+    "metadata": {
+      "name": "AWS Load Balancer Controller published releases (GitHub API)",
+      "url": "https://api.github.com/repos/kubernetes-sigs/aws-load-balancer-controller/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "AWS Load Balancer Controller documentation commit (GitHub API)",
+      "url": "https://api.github.com/repos/kubernetes-sigs/aws-load-balancer-controller/commits?sha=main&path=docs/deploy/installation.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/{commit}/docs/deploy/installation.md"
+  },
+  {
+    "id": "keda",
+    "name": "KEDA",
+    "category": "Autoscaling",
+    "adapter": "keda",
+    "source": {
+      "name": "KEDA tested Kubernetes versions",
+      "url": "https://keda.sh/docs/latest/operate/cluster/"
+    },
+    "metadata": {
+      "name": "KEDA lifecycle (endoflife.date)",
+      "url": "https://endoflife.date/api/v1/products/keda/",
+      "type": "lifecycle",
+      "product": "keda"
+    }
+  },
+  {
+    "id": "karpenter",
+    "name": "Karpenter",
+    "category": "Autoscaling",
+    "adapter": "karpenter",
+    "source": {
+      "name": "Karpenter compatibility and support policy",
+      "url": "https://karpenter.sh/docs/upgrading/compatibility/#compatibility-matrix"
+    },
+    "metadata": {
+      "name": "Karpenter AWS provider published releases (GitHub API)",
+      "url": "https://api.github.com/repos/aws/karpenter-provider-aws/releases?per_page=100",
+      "type": "releases"
+    }
+  },
+  {
+    "id": "metrics-server",
+    "name": "Metrics Server",
+    "category": "Observability",
+    "adapter": "metrics-server",
+    "source": {
+      "name": "Metrics Server upstream documentation",
+      "url": "https://github.com/kubernetes-sigs/metrics-server/blob/master/README.md#compatibility-matrix"
+    },
+    "metadata": {
+      "name": "Metrics Server published releases (GitHub API)",
+      "url": "https://api.github.com/repos/kubernetes-sigs/metrics-server/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "Metrics Server documentation commit (GitHub API)",
+      "url": "https://api.github.com/repos/kubernetes-sigs/metrics-server/commits?sha=master&path=README.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/kubernetes-sigs/metrics-server/{commit}/README.md"
+  },
+  {
+    "id": "kube-state-metrics",
+    "name": "kube-state-metrics",
+    "category": "Observability",
+    "adapter": "kube-state-metrics",
+    "source": {
+      "name": "kube-state-metrics upstream documentation",
+      "url": "https://github.com/kubernetes/kube-state-metrics/blob/main/README.md#compatibility-matrix"
+    },
+    "metadata": {
+      "name": "kube-state-metrics published releases (GitHub API)",
+      "url": "https://api.github.com/repos/kubernetes/kube-state-metrics/releases?per_page=100",
+      "type": "releases"
+    },
+    "commitSource": {
+      "name": "kube-state-metrics documentation commit (GitHub API)",
+      "url": "https://api.github.com/repos/kubernetes/kube-state-metrics/commits?sha=main&path=README.md&per_page=1"
+    },
+    "rawUrl": "https://raw.githubusercontent.com/kubernetes/kube-state-metrics/{commit}/README.md"
+  }
+]

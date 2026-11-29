@@ -1,0 +1,15 @@
+{
+  "maxEksVersions": 10,
+  "eksLifecycleSource": {
+    "name": "Amazon EKS Kubernetes release calendar",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html#kubernetes-release-calendar"
+  },
+  "eksPlatformSource": {
+    "name": "Amazon EKS platform versions",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/platform-versions.html"
+  },
+  "eksHistorySource": {
+    "name": "Amazon EKS historical lifecycle (endoflife.date)",
+    "url": "https://endoflife.date/api/v1/products/amazon-eks/"
+  }
+}

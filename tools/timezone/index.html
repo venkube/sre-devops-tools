@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert UTC dates and times to named timezones, with the local date, UTC offset, and daylight saving time applied.">
+  <title>UTC to Timezone Converter · VenKube</title>
+  <link rel="stylesheet" href="../../product.css">
+  <link rel="stylesheet" href="./timezone.css">
+  <script type="module" src="./timezone.js"></script>
+</head>
+<body>
+  <a class="timezone-skip" href="#main">Skip to converter</a>
+  <header class="product-header">
+    <div class="product-header-inner">
+      <a class="product-wordmark" href="../../"><span class="product-mark" aria-hidden="true"></span>VenKube</a>
+      <nav class="product-nav" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <div class="product-actions">
+        <a class="product-button" href="https://github.com/venmad/eks-compatibility-explorer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="product-shell timezone-shell" tabindex="-1">
+    <h1>UTC to Timezone Converter</h1>
+    <p class="timezone-intro">Find the local date, time, and UTC offset for a named timezone.</p>
+
+    <div class="timezone-workspace">
+      <form id="timezone-form" class="timezone-panel" novalidate aria-labelledby="input-heading">
+        <h2 id="input-heading">UTC input</h2>
+        <div class="timezone-datetime-fields">
+          <label for="utc-date">UTC date
+            <input id="utc-date" type="date" min="0001-01-01" max="9999-12-31" required>
+          </label>
+          <label for="utc-time">UTC time
+            <input id="utc-time" type="time" step="1" required>
+          </label>
+        </div>
+        <label for="timezone-name">Destination timezone
+          <input id="timezone-name" type="text" list="timezone-options" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Asia/Kolkata" aria-describedby="timezone-hint" required>
+        </label>
+        <datalist id="timezone-options"></datalist>
+        <p id="timezone-hint" class="timezone-hint">Search for a city or enter an IANA timezone such as <code>Asia/Kolkata</code>.</p>
+        <p id="timezone-error" class="timezone-error" role="alert"></p>
+        <div class="timezone-actions">
+          <button class="product-button product-button-primary" type="submit">Convert time</button>
+          <button id="use-current-time" class="product-button" type="button">Use current UTC time</button>
+        </div>
+      </form>
+
+      <section class="timezone-panel timezone-result" aria-labelledby="result-heading">
+        <h2 id="result-heading">Converted time</h2>
+        <p id="timezone-empty" class="timezone-hint">Enter a UTC date, time, and destination to convert.</p>
+        <div id="timezone-result" hidden>
+          <time id="local-time" class="timezone-result-time"></time>
+          <p id="local-date" class="timezone-result-date"></p>
+          <p id="timezone-rollover" class="timezone-rollover"></p>
+          <dl class="timezone-result-meta">
+            <div><dt>Timezone</dt><dd id="result-timezone"></dd></div>
+            <div><dt>UTC offset</dt><dd id="utc-offset"></dd></div>
+            <div><dt>UTC input</dt><dd id="source-time"></dd></div>
+          </dl>
+          <div class="timezone-actions">
+            <button id="copy-timezone-result" class="product-button" type="button">Copy result</button>
+            <p id="timezone-status" class="timezone-status" role="status"></p>
+          </div>
+          <div id="timezone-copy-fallback" class="timezone-copy-fallback" hidden>
+            <label for="timezone-copy-text">Copy the selected conversion manually
+              <textarea id="timezone-copy-text" rows="2" readonly></textarea>
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to convert times in your browser.</p></noscript>
+  </main>
+</body>
+</html>

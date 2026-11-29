@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Calculate allowed downtime, failed requests, remaining error budget, and burn rate for an SLO.">
+  <title>SLO and Error Budget Calculator | VenKube</title>
+  <link rel="stylesheet" href="../../product.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="slo-skip" href="#main">Skip to calculator</a>
+  <header class="product-header">
+    <div class="product-header-inner">
+      <a class="product-wordmark" href="../../"><span class="product-mark" aria-hidden="true"></span>VenKube</a>
+      <nav class="product-nav" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <div class="product-actions">
+        <a class="product-button" href="https://github.com/venmad/eks-compatibility-explorer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="product-shell slo-shell" tabindex="-1">
+    <h1>SLO and Error Budget Calculator</h1>
+    <p class="slo-intro">Find out how much downtime or how many failed requests your service level objective allows.</p>
+
+    <div class="slo-workspace">
+      <form id="slo-form" class="slo-panel" novalidate aria-label="SLO inputs">
+        <fieldset class="slo-modes">
+          <legend>Measure by</legend>
+          <label>
+            <input type="radio" name="mode" value="time" checked>
+            <span>Time-based availability</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="requests">
+            <span>Request success</span>
+          </label>
+        </fieldset>
+
+        <div class="slo-field">
+          <label for="slo-target">SLO target (%)</label>
+          <input id="slo-target" type="number" inputmode="decimal" step="any" min="0" max="100" value="99.999" required>
+        </div>
+
+        <div id="slo-time-fields" class="slo-fields">
+          <div class="slo-field">
+            <label for="slo-window">Measurement window</label>
+            <select id="slo-window">
+              <option value="86400">24 hours</option>
+              <option value="604800">7 days</option>
+              <option value="2419200">28 days</option>
+              <option value="2592000" selected>30 days</option>
+              <option value="7776000">90 days</option>
+              <option value="31536000">365 days</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div id="slo-custom-fields" class="slo-pair" hidden>
+            <div class="slo-field">
+              <label for="slo-custom">Custom window</label>
+              <input id="slo-custom" type="number" inputmode="decimal" step="any" min="0" value="30">
+            </div>
+            <div class="slo-field">
+              <label for="slo-custom-unit">Window unit</label>
+              <select id="slo-custom-unit">
+                <option value="1">Seconds</option>
+                <option value="60">Minutes</option>
+                <option value="3600">Hours</option>
+                <option value="86400" selected>Days</option>
+              </select>
+            </div>
+          </div>
+          <div class="slo-pair">
+            <div class="slo-field">
+              <label for="slo-downtime">Downtime</label>
+              <input id="slo-downtime" type="number" inputmode="decimal" step="any" min="0" value="0" required>
+            </div>
+            <div class="slo-field">
+              <label for="slo-downtime-unit">Downtime unit</label>
+              <select id="slo-downtime-unit">
+                <option value="1">Seconds</option>
+                <option value="60">Minutes</option>
+                <option value="3600">Hours</option>
+                <option value="86400">Days</option>
+              </select>
+            </div>
+          </div>
+          <details class="slo-observation">
+            <summary>Use elapsed time for burn rate</summary>
+            <div class="slo-pair">
+              <div class="slo-field">
+                <label for="slo-elapsed">Elapsed time</label>
+                <input id="slo-elapsed" type="number" inputmode="decimal" step="any" min="0">
+              </div>
+              <div class="slo-field">
+                <label for="slo-elapsed-unit">Elapsed time unit</label>
+                <select id="slo-elapsed-unit">
+                  <option value="1">Seconds</option>
+                  <option value="60">Minutes</option>
+                  <option value="3600">Hours</option>
+                  <option value="86400" selected>Days</option>
+                </select>
+              </div>
+            </div>
+            <p>Enter the time covered by the downtime above. Leave blank to use the full window.</p>
+          </details>
+        </div>
+
+        <div id="slo-request-fields" class="slo-fields" hidden>
+          <div class="slo-field">
+            <label for="slo-eligible">Eligible requests</label>
+            <input id="slo-eligible" type="number" inputmode="numeric" step="1" min="0" value="1000000" required>
+            <p>Use the total for the measurement window or an estimate while it is still open.</p>
+          </div>
+          <div class="slo-field">
+            <label for="slo-failed">Failed requests</label>
+            <input id="slo-failed" type="number" inputmode="numeric" step="1" min="0" value="0" required>
+          </div>
+          <details class="slo-observation">
+            <summary>Use observed requests for burn rate</summary>
+            <div class="slo-field">
+              <label for="slo-observed">Observed requests</label>
+              <input id="slo-observed" type="number" inputmode="numeric" step="1" min="0">
+            </div>
+            <p>Enter the requests covered by the failure count above. Leave blank to use all eligible requests.</p>
+          </details>
+        </div>
+
+        <button class="product-button product-button-primary" type="submit">Calculate</button>
+        <p id="slo-error" class="slo-error" role="alert"></p>
+        <noscript><p>Enable JavaScript to calculate your error budget in the browser.</p></noscript>
+      </form>
+
+      <div class="slo-results-column">
+        <section class="slo-panel slo-results" aria-labelledby="slo-result-title">
+          <h2 id="slo-result-title" tabindex="-1">Error budget</h2>
+          <p id="slo-result-empty" class="slo-muted">Enter your SLO inputs to see the budget.</p>
+          <div id="slo-result" hidden>
+            <p id="slo-result-scope" class="slo-muted"></p>
+            <dl class="slo-metrics">
+              <div class="slo-primary-metric">
+                <dt id="slo-allowed-label">Allowed downtime</dt>
+                <dd id="slo-allowed"></dd>
+              </div>
+              <div>
+                <dt>Used</dt>
+                <dd id="slo-used"></dd>
+              </div>
+              <div>
+                <dt>Remaining</dt>
+                <dd id="slo-remaining"></dd>
+              </div>
+              <div>
+                <dt>Burn rate</dt>
+                <dd id="slo-burn-rate"></dd>
+              </div>
+            </dl>
+            <p id="slo-over" class="slo-over" hidden></p>
+            <p id="slo-burn-note" class="slo-muted"></p>
+          </div>
+          <p id="slo-announcement" class="slo-sr-only" role="status"></p>
+        </section>
+
+        <details class="slo-panel slo-method">
+          <summary>How the numbers work</summary>
+          <p>The error allowance is 100% minus your SLO. Multiply it by the window length or request count. Request budgets round down to a whole request.</p>
+          <p>Burn rate divides the observed bad fraction by the SLO’s allowed bad fraction. At 1×, the observed fraction equals your allowance.</p>
+          <a href="https://sre.google/workbook/alerting-on-slos/">Google SRE Workbook on error budgets</a>
+        </details>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

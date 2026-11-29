@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+/public/
+/node_modules/
+/test-results/
+/playwright-report/
+/work/
+/attachments/

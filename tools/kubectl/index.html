@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Find and copy read-only kubectl commands for everyday Kubernetes diagnostics.">
+  <title>Helpful kubectl commands | VenKube</title>
+  <link rel="stylesheet" href="../../product.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="kubectl-skip" href="#main">Skip to commands</a>
+  <header class="product-header">
+    <div class="product-header-inner">
+      <a class="product-wordmark" href="../../"><span class="product-mark" aria-hidden="true"></span>VenKube</a>
+      <nav class="product-nav" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <div class="product-actions">
+        <a class="product-button" href="https://github.com/venmad/eks-compatibility-explorer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="kubectl-intro" aria-labelledby="kubectl-title">
+      <div class="product-shell kubectl-intro-inner">
+        <div>
+          <h1 id="kubectl-title">Helpful kubectl commands</h1>
+          <p>Read-only commands for checking context, inspecting Kubernetes resources, and diagnosing workloads.</p>
+        </div>
+        <a href="https://kubernetes.io/docs/reference/kubectl/">Official kubectl reference</a>
+      </div>
+    </section>
+
+    <div class="product-shell kubectl-workbench">
+      <section class="kubectl-filters" aria-label="Find commands">
+        <div class="kubectl-search">
+          <label for="command-search">Search commands</label>
+          <input id="command-search" type="search" autocomplete="off" placeholder="Try pods, logs, or context" disabled>
+        </div>
+        <div id="command-categories" class="kubectl-categories" role="group" aria-label="Command categories"></div>
+        <p class="kubectl-hint">Replace uppercase placeholders such as <code>NAMESPACE</code> and <code>POD</code> with your resource names. Check your current context before running a command.</p>
+      </section>
+
+      <p id="command-count" class="kubectl-count" role="status"></p>
+      <p id="copy-status" class="kubectl-sr-only" role="status"></p>
+      <div id="command-results"></div>
+      <section id="empty-results" class="kubectl-empty" aria-label="No matches" hidden>
+        <p>No commands match your filters.</p>
+        <button id="clear-filters" class="product-button" type="button">Clear filters</button>
+      </section>
+      <noscript><p>Enable JavaScript to browse this reference or open the <a href="https://kubernetes.io/docs/reference/kubectl/quick-reference/">kubectl quick reference</a>.</p></noscript>
+    </div>
+  </main>
+</body>
+</html>

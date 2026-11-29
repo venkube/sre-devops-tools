@@ -1,0 +1,2 @@
+# The Python generator, build and unittest suite use only the standard library.
+# Browser development dependencies are pinned in package.json and package-lock.json.

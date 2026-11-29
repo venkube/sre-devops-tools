@@ -1,0 +1,17 @@
+{
+  "sources": [{"name": "Synthetic test source", "url": "https://example.com/fixture"}],
+  "eksVersions": [
+    {"version": "1.31", "platformVersion": "eks.12", "releaseDate": "2024-10-01", "standardSupportEnd": "2025-12-01", "extendedSupportEnd": "2026-12-01"},
+    {"version": "1.36", "platformVersion": "eks.2", "releaseDate": "2026-09-01", "standardSupportEnd": "2027-11-01", "extendedSupportEnd": "2028-11-01"},
+    {"version": "1.27", "platformVersion": null, "releaseDate": "2023-06-01", "standardSupportEnd": "2024-08-01", "extendedSupportEnd": "2025-08-01"},
+    {"version": "1.35", "platformVersion": "eks.10", "releaseDate": "2026-03-01", "standardSupportEnd": "2027-05-01", "extendedSupportEnd": "2028-05-01"}
+  ],
+  "components": {
+    "fixture-component": [
+      {"line": "v1.9", "latest": "v1.9.4-eksbuild.8", "kubernetesRange": "1.27–1.31", "claim": "stated", "eolDate": "2026-01-01", "evidenceUrl": "https://example.com/fixture/v1.9"},
+      {"line": "v1.10", "latest": "v1.10.1-eksbuild.12", "kubernetesRange": ">=1.31 <1.36", "claim": "tested", "evidenceUrl": "https://example.com/fixture/v1.10", "sourceCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      {"line": "v2.0", "latest": "v2.0.3", "lifecycle": "active", "evidenceUrl": "https://example.com/fixture/v2.0"}
+    ],
+    "empty-fixture": []
+  }
+}
