@@ -40,10 +40,17 @@ test('shows published releases and links from VenKube to both Explorer views', a
 
   const footer = page.getByRole('contentinfo');
   await followLandingAnchor(page, footer.getByRole('link', { name: 'About', exact: true }), 'about');
-  await followLandingAnchor(page, footer.getByRole('link', { name: 'Contact us', exact: true }), 'contact');
-  await expect(footer.getByRole('link', { name: 'GitHub Issues', exact: true })).toHaveAttribute(
-    'href', 'https://github.com/venkube/sre-devops-tools/issues',
+  await footer.getByRole('link', { name: 'Contact us', exact: true }).click();
+  await expect(page).toHaveURL(url => url.pathname === `${projectPath}contact/` && url.hash === '');
+  await expect(page.getByRole('heading', { name: /VenuMadhav Palugula/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Email me', exact: true })).toHaveAttribute(
+    'href', 'mailto:info.venkube@gmail.com',
   );
+  await expect(page.getByRole('link', { name: /Open a GitHub issue/ })).toHaveAttribute(
+    'href', 'https://github.com/venkube/sre-devops-tools/issues/new',
+  );
+  await footer.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(page).toHaveURL(url => url.pathname === projectPath && url.hash === '');
   await followLandingAnchor(page, footer.getByRole('link', { name: 'Tools', exact: true }), 'tools');
   await footer.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page).toHaveURL(url => url.pathname === projectPath && url.hash === '');
