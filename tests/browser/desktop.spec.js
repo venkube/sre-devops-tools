@@ -133,6 +133,31 @@ test('uses a smaller regular-weight oldest line and labels EOL in matching and o
   await expect(cell('sample-network', '1.36').locator('.matrix-latest')).toHaveText('4.0.1-rc.2+build.7');
 });
 
+test('provides canonical and social metadata for public routes', async ({ page }) => {
+  const routes = [
+    ['./', 'https://venkube.com/'],
+    ['./explorer/', 'https://venkube.com/explorer/'],
+    ['./tools/slo/', 'https://venkube.com/tools/slo/'],
+    ['./tools/kubectl/', 'https://venkube.com/tools/kubectl/'],
+    ['./tools/timezone/', 'https://venkube.com/tools/timezone/'],
+    ['./contact/', 'https://venkube.com/contact/'],
+  ];
+
+  for (const [route, canonical] of routes) {
+    await page.goto(route);
+    await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+  }
+});
+
+test('shows the branded 404 page for missing routes', async ({ page }) => {
+  await page.goto('./missing-page/');
+  await expect(page.getByRole('heading', { name: "We couldn't find that page.", exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Back to home', exact: true })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+});
+
 test('starts in a light theme and keeps the accessible dark-mode choice across reloads', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('./explorer/');

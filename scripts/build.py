@@ -16,7 +16,10 @@ else:
     from generate_matrix import MatrixError, ROOT, SNAPSHOT_PATH, read_json, validate_snapshot
 
 
-ROOT_ASSETS = ("index.html", "landing.css", "landing.js", "product.css", "theme.js", "_headers")
+ROOT_ASSETS = (
+    "index.html", "landing.css", "landing.js", "product.css", "theme.js", "_headers",
+    "robots.txt", "sitemap.xml", "404.html",
+)
 EXPLORER_ASSETS = (
     "index.html", "styles.css", "app.js", "evidence.js", "markdown.js", "render.js", "matrix.json",
 )

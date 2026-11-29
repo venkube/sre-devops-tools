@@ -38,6 +38,45 @@
 
 .landing-skip-link:focus { transform: none; }
 
+.landing-not-found {
+  min-block-size: 28rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.landing-not-found-inner {
+  max-inline-size: 38rem;
+  padding-block: clamp(4rem, 10vw, 8rem);
+}
+
+.landing-not-found-code {
+  color: var(--product-accent);
+  font: 760 clamp(4.5rem, 12vw, 8rem)/.85 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: -.08em;
+}
+
+.landing-not-found h1 {
+  margin-block-start: 1.25rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+
+.landing-not-found p {
+  max-inline-size: 31rem;
+  margin: 1rem auto 0;
+  color: var(--product-muted);
+}
+
+.landing-not-found-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-block-start: 1.5rem;
+}
+
 .landing-hero {
   background: linear-gradient(112deg, #0c1629 48%, #101f38);
   color: #f8fafc;
