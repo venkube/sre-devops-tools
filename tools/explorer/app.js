@@ -295,7 +295,6 @@ function showSnapshot(data) {
 async function loadSnapshot() {
     try {
         const snapshotUrl = new URL("./matrix.json", import.meta.url);
-        snapshotUrl.searchParams.set("v", String(Date.now()));
         const response = await fetch(snapshotUrl, { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();

@@ -113,7 +113,7 @@ After connecting the repository, deploy only through the Cloudflare Pages projec
 
 Each static build stamps deployed snapshots with `builtAt` and the Explorer displays that deployment timestamp. The source snapshot's `generatedAt` remains the upstream evidence refresh time. Snapshot JSON and JavaScript responses are revalidated rather than served as immutable cache entries.
 
-GitHub Actions CI runs offline Python tests and the Playwright browser suite on every branch push and on pull requests targeting `main`. To require CI before merging, configure a `main` branch ruleset or branch protection rule that requires the `ci-success` job.
+GitHub Actions runs only offline Python tests and the Playwright browser suite. It does not publish or deploy the site. To require CI before merging, configure a `main` branch ruleset or branch protection rule that requires the `ci-success` job.
 
 ```sh
 git init -b main

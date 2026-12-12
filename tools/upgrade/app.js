@@ -117,7 +117,6 @@ function render() {
 async function init() {
     try {
         const snapshotUrl = new URL("./upgrade.json", import.meta.url);
-        snapshotUrl.searchParams.set("v", String(Date.now()));
         const response = await fetch(snapshotUrl, { cache: "no-store" });
         if (!response.ok) throw new Error("Upgrade snapshot could not be loaded.");
         snapshot = await response.json();
