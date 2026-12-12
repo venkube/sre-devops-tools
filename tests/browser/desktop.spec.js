@@ -151,6 +151,13 @@ test('provides canonical and social metadata for public routes', async ({ page }
   }
 });
 
+test('does not expose the disabled EKS upgrade guidance feature', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'EKS Upgrade Guidance', exact: true })).toHaveCount(0);
+  await page.goto('./tools/upgrade/');
+  await expect(page.getByRole('heading', { name: "We couldn't find that page.", exact: true })).toBeVisible();
+});
+
 test('shows the branded 404 page for missing routes', async ({ page }) => {
   await page.goto('./missing-page/');
   await expect(page.getByRole('heading', { name: "We couldn't find that page.", exact: true })).toBeVisible();

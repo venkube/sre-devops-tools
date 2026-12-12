@@ -87,7 +87,31 @@ Build output directory: public
 Root directory: /
 ```
 
+To refresh public data on every deployment instead of publishing only the checked-in snapshot, use:
+
+```text
+Build command: python3 scripts/build.py --refresh
+```
+
+Refresh mode keeps the last valid snapshots if a source is temporarily unavailable, then stamps and assembles the static deployment. The weekly workflow remains useful for proposing reviewed snapshot updates to source control.
+
+Features are controlled in `data/features.json`:
+
+```json
+{
+  "eksCompatibilityExplorer": true,
+  "sloCalculator": true,
+  "kubectlToolkit": true,
+  "timezoneConverter": true,
+  "eksUpgradeGuidance": false
+}
+```
+
+Set any key to `false` to remove that tool from the homepage, sitemap, deployed routes, and relevant refresh build. Set it to `true` to publish the feature.
+
 After connecting the repository, deploy only through the Cloudflare Pages project. The `public/` directory is generated and not committed.
+
+Each static build stamps deployed snapshots with `builtAt` and the Explorer displays that deployment timestamp. The source snapshot's `generatedAt` remains the upstream evidence refresh time. Snapshot JSON and JavaScript responses are revalidated rather than served as immutable cache entries.
 
 GitHub Actions CI runs offline Python tests and the Playwright browser suite on every branch push and on pull requests targeting `main`. To require CI before merging, configure a `main` branch ruleset or branch protection rule that requires the `ci-success` job.
 

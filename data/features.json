@@ -1,0 +1,7 @@
+{
+  "eksCompatibilityExplorer": true,
+  "sloCalculator": true,
+  "kubectlToolkit": false,
+  "timezoneConverter": true,
+  "eksUpgradeGuidance": false
+}
