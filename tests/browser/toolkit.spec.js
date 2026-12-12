@@ -46,8 +46,8 @@ test('shows published releases and links from VenKube to both Explorer views', a
   await expect(page.getByRole('link', { name: 'Email me', exact: true })).toHaveAttribute(
     'href', 'mailto:info.venkube@gmail.com',
   );
-  await expect(page.getByRole('link', { name: /Open a GitHub issue/ })).toHaveAttribute(
-    'href', 'https://github.com/venkube/sre-devops-tools/issues/new',
+  await expect(page.getByRole('link', { name: /Email a bug report/ })).toHaveAttribute(
+    'href', 'mailto:info.venkube@gmail.com?subject=VenKube%20bug%20report',
   );
   await footer.getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page).toHaveURL(url => url.pathname === projectPath && url.hash === '');

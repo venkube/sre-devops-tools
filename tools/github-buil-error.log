@@ -1,0 +1,1251 @@
+2026-12-12T10:04:19.8704654Z Current runner version: '2.338.2'
+2026-12-12T10:04:19.8736469Z ##[group]Runner Image Provisioner
+2026-12-12T10:04:19.8737889Z Hosted Compute Agent
+2026-12-12T10:04:19.8738500Z Version: 20261111.635
+2026-12-12T10:04:19.8739113Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T10:04:19.8739947Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T10:04:19.8740636Z Worker ID: {6384add0-bbeb-474c-a5ba-39161c8409a5}
+2026-12-12T10:04:19.8741450Z Region: eastus
+2026-12-12T10:04:19.8742007Z Cloud: Azure
+2026-12-12T10:04:19.8742531Z ##[endgroup]
+2026-12-12T10:04:19.8744248Z ##[group]Operating System
+2026-12-12T10:04:19.8744893Z Ubuntu
+2026-12-12T10:04:19.8745593Z 26.04.1
+2026-12-12T10:04:19.8746443Z LTS
+2026-12-12T10:04:19.8746959Z ##[endgroup]
+2026-12-12T10:04:19.8747614Z ##[group]Runner Image
+2026-12-12T10:04:19.8748219Z Image: ubuntu-26.04
+2026-12-12T10:04:19.8748830Z Version: 20261129.15.1
+2026-12-12T10:04:19.8750134Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T10:04:19.8751706Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T10:04:19.8752666Z ##[endgroup]
+2026-12-12T10:04:19.8753917Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T10:04:19.8757226Z Contents: read
+2026-12-12T10:04:19.8757809Z Metadata: read
+2026-12-12T10:04:19.8758469Z ##[endgroup]
+2026-12-12T10:04:19.8760611Z Secret source: Actions
+2026-12-12T10:04:19.8761693Z Cache mode: write
+2026-12-12T10:04:19.8762682Z Prepare workflow directory
+2026-12-12T10:04:20.0046507Z Prepare all required actions
+2026-12-12T10:04:20.0123446Z Getting action download info
+2026-12-12T10:04:20.2856726Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-12T10:04:20.3840314Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-12T10:04:20.4457763Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-12T10:04:20.9248906Z Complete job name: browser
+2026-12-12T10:04:21.5255016Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-12T10:04:21.5258384Z with:
+2026-12-12T10:04:21.5260022Z   persist-credentials: false
+2026-12-12T10:04:21.5262059Z   repository: venkube/sre-devops-tools
+2026-12-12T10:04:21.5282581Z   token: ***
+2026-12-12T10:04:21.5284221Z   ssh-strict: true
+2026-12-12T10:04:21.5286010Z   ssh-user: git
+2026-12-12T10:04:21.5287658Z   clean: true
+2026-12-12T10:04:21.5289387Z   sparse-checkout-cone-mode: true
+2026-12-12T10:04:21.5291433Z   fetch-depth: 1
+2026-12-12T10:04:21.5293188Z   fetch-tags: false
+2026-12-12T10:04:21.5294945Z   show-progress: true
+2026-12-12T10:04:21.5296785Z   lfs: false
+2026-12-12T10:04:21.5298407Z   submodules: false
+2026-12-12T10:04:21.5300180Z   set-safe-directory: true
+2026-12-12T10:04:21.5302147Z   allow-unsafe-pr-checkout: false
+2026-12-12T10:04:21.5304569Z ##[endgroup]
+2026-12-12T10:04:21.8192585Z Syncing repository: venkube/sre-devops-tools
+2026-12-12T10:04:21.8198140Z ##[group]Getting Git version info
+2026-12-12T10:04:21.8201277Z Working directory is '/home/runner/work/sre-devops-tools/sre-devops-tools'
+2026-12-12T10:04:21.8205898Z [command]/usr/bin/git version
+2026-12-12T10:04:21.8207998Z git version 2.56.1
+2026-12-12T10:04:21.8222892Z ##[endgroup]
+2026-12-12T10:04:21.8236270Z Temporarily overriding HOME='/home/runner/work/_temp/07cd2b51-305f-4f71-adc2-dee8f2401f34' before making global git config changes
+2026-12-12T10:04:21.8240886Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T10:04:21.8245123Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sre-devops-tools/sre-devops-tools
+2026-12-12T10:04:21.8309960Z Deleting the contents of '/home/runner/work/sre-devops-tools/sre-devops-tools'
+2026-12-12T10:04:21.8314409Z ##[group]Determining repository object format
+2026-12-12T10:04:21.8318176Z ##[endgroup]
+2026-12-12T10:04:21.8320756Z ##[group]Initializing the repository
+2026-12-12T10:04:21.8323653Z [command]/usr/bin/git init /home/runner/work/sre-devops-tools/sre-devops-tools
+2026-12-12T10:04:21.8450812Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T10:04:21.8457461Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T10:04:21.8462047Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T10:04:21.8465809Z hint: call:
+2026-12-12T10:04:21.8467702Z hint:
+2026-12-12T10:04:21.8470016Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T10:04:21.8472928Z hint:
+2026-12-12T10:04:21.8475867Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T10:04:21.8488555Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T10:04:21.8492403Z hint:
+2026-12-12T10:04:21.8494302Z hint: 	git branch -m <name>
+2026-12-12T10:04:21.8497348Z hint:
+2026-12-12T10:04:21.8500555Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T10:04:21.8506625Z Initialized empty Git repository in /home/runner/work/sre-devops-tools/sre-devops-tools/.git/
+2026-12-12T10:04:21.8515934Z [command]/usr/bin/git remote add origin https://github.com/venkube/sre-devops-tools
+2026-12-12T10:04:21.8594519Z ##[endgroup]
+2026-12-12T10:04:21.8598287Z ##[group]Disabling automatic garbage collection
+2026-12-12T10:04:21.8601450Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T10:04:21.8657929Z ##[endgroup]
+2026-12-12T10:04:21.8661550Z ##[group]Setting up auth
+2026-12-12T10:04:21.8688384Z Removing SSH command configuration
+2026-12-12T10:04:21.8693095Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T10:04:21.8780894Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T10:04:21.9307421Z Removing HTTP extra header
+2026-12-12T10:04:21.9316645Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T10:04:21.9372613Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T10:04:21.9679631Z Removing includeIf entries pointing to credentials config files
+2026-12-12T10:04:21.9681939Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T10:04:21.9718379Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T10:04:22.0011550Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T10:04:22.0056631Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sre-devops-tools/sre-devops-tools/.git.path /home/runner/work/_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config
+2026-12-12T10:04:22.0092710Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sre-devops-tools/sre-devops-tools/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config
+2026-12-12T10:04:22.0131475Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config
+2026-12-12T10:04:22.0168697Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config
+2026-12-12T10:04:22.0202143Z ##[endgroup]
+2026-12-12T10:04:22.0203797Z ##[group]Fetching the repository
+2026-12-12T10:04:22.0208900Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e9eb144cb7b2fb9b128ac6a76312653700e170c6:refs/remotes/pull/3/merge
+2026-12-12T10:04:22.2489465Z From https://github.com/venkube/sre-devops-tools
+2026-12-12T10:04:22.2491874Z  * [new ref]         e9eb144cb7b2fb9b128ac6a76312653700e170c6 -> pull/3/merge
+2026-12-12T10:04:22.2497873Z ##[endgroup]
+2026-12-12T10:04:22.2500454Z ##[group]Determining the checkout info
+2026-12-12T10:04:22.2503017Z ##[endgroup]
+2026-12-12T10:04:22.2504676Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T10:04:22.2557098Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T10:04:22.2592637Z ##[group]Checking out the ref
+2026-12-12T10:04:22.2596197Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/3/merge
+2026-12-12T10:04:22.2717647Z Note: switching to 'refs/remotes/pull/3/merge'.
+2026-12-12T10:04:22.2718954Z 
+2026-12-12T10:04:22.2720119Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-12T10:04:22.2722645Z changes and commit them, and you can discard any commits you make in this
+2026-12-12T10:04:22.2725117Z state without impacting any branches by switching back to a branch.
+2026-12-12T10:04:22.2726701Z 
+2026-12-12T10:04:22.2728151Z If you want to create a new branch to retain commits you create, you may
+2026-12-12T10:04:22.2731560Z do so (now or later) by using -c with the switch command. Example:
+2026-12-12T10:04:22.2732746Z 
+2026-12-12T10:04:22.2733446Z   git switch -c <new-branch-name>
+2026-12-12T10:04:22.2734326Z 
+2026-12-12T10:04:22.2735035Z Or undo this operation with:
+2026-12-12T10:04:22.2736032Z 
+2026-12-12T10:04:22.2736663Z   git switch -
+2026-12-12T10:04:22.2737170Z 
+2026-12-12T10:04:22.2738394Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-12T10:04:22.2739715Z 
+2026-12-12T10:04:22.2741921Z HEAD is now at e9eb144 Merge cc8a5144ff17df8a13f4d8a2430efa5c7d58c6e7 into 7a84ac7a3241faa70a6efa9114f28241e9bc33a5
+2026-12-12T10:04:22.2746803Z ##[endgroup]
+2026-12-12T10:04:22.2783729Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T10:04:22.2813569Z e9eb144cb7b2fb9b128ac6a76312653700e170c6
+2026-12-12T10:04:22.2824150Z ##[group]Removing auth
+2026-12-12T10:04:22.2826337Z Removing SSH command configuration
+2026-12-12T10:04:22.2829031Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T10:04:22.2869670Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T10:04:22.3157062Z Removing HTTP extra header
+2026-12-12T10:04:22.3160215Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T10:04:22.3203307Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T10:04:22.3483711Z Removing includeIf entries pointing to credentials config files
+2026-12-12T10:04:22.3487773Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T10:04:22.3514949Z includeif.gitdir:/home/runner/work/sre-devops-tools/sre-devops-tools/.git.path
+2026-12-12T10:04:22.3519541Z includeif.gitdir:/home/runner/work/sre-devops-tools/sre-devops-tools/.git/worktrees/*.path
+2026-12-12T10:04:22.3523123Z includeif.gitdir:/github/workspace/.git.path
+2026-12-12T10:04:22.3526093Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T10:04:22.3532746Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sre-devops-tools/sre-devops-tools/.git.path
+2026-12-12T10:04:22.3554943Z /home/runner/work/_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config
+2026-12-12T10:04:22.3569564Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sre-devops-tools/sre-devops-tools/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-057de25e\-4790\-4331\-9655\-6b22ff1f3722\.config
+2026-12-12T10:04:22.3614867Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sre-devops-tools/sre-devops-tools/.git/worktrees/*.path
+2026-12-12T10:04:22.3639660Z /home/runner/work/_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config
+2026-12-12T10:04:22.3651387Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sre-devops-tools/sre-devops-tools/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-057de25e\-4790\-4331\-9655\-6b22ff1f3722\.config
+2026-12-12T10:04:22.3693256Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-12T10:04:22.3718606Z /github/runner_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config
+2026-12-12T10:04:22.3729602Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-057de25e\-4790\-4331\-9655\-6b22ff1f3722\.config
+2026-12-12T10:04:22.3768978Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T10:04:22.3795243Z /github/runner_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config
+2026-12-12T10:04:22.3807531Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-057de25e\-4790\-4331\-9655\-6b22ff1f3722\.config
+2026-12-12T10:04:22.3846758Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T10:04:22.4131012Z Removing credentials config '/home/runner/work/_temp/git-credentials-057de25e-4790-4331-9655-6b22ff1f3722.config'
+2026-12-12T10:04:22.4140008Z ##[endgroup]
+2026-12-12T10:04:22.7438484Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-12T10:04:22.7440084Z with:
+2026-12-12T10:04:22.7440899Z   python-version: 3.12
+2026-12-12T10:04:22.7441820Z   check-latest: false
+2026-12-12T10:04:22.7451056Z   token: ***
+2026-12-12T10:04:22.7452317Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-12T10:04:22.7453868Z   update-environment: true
+2026-12-12T10:04:22.7454869Z   allow-prereleases: false
+2026-12-12T10:04:22.7455941Z   freethreaded: false
+2026-12-12T10:04:22.7456836Z ##[endgroup]
+2026-12-12T10:04:22.8700789Z ##[group]Installed versions
+2026-12-12T10:04:22.8809137Z Successfully set up CPython (3.12.16)
+2026-12-12T10:04:22.8811475Z ##[endgroup]
+2026-12-12T10:04:23.1717315Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-12T10:04:23.1718926Z with:
+2026-12-12T10:04:23.1719811Z   node-version: 22
+2026-12-12T10:04:23.1720756Z   cache: npm
+2026-12-12T10:04:23.1721676Z   check-latest: false
+2026-12-12T10:04:23.1734487Z   token: ***
+2026-12-12T10:04:23.1736140Z   package-manager-cache: true
+2026-12-12T10:04:23.1737914Z env:
+2026-12-12T10:04:23.1739107Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:23.1740873Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-12T10:04:23.1742630Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:23.1744219Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:23.1746116Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:23.1747776Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-12T10:04:23.1749160Z ##[endgroup]
+2026-12-12T10:04:23.3133586Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-12T10:04:23.4101798Z ##[group]Environment details
+2026-12-12T10:04:23.7682606Z node: v22.23.5
+2026-12-12T10:04:23.7685067Z npm: 10.9.9
+2026-12-12T10:04:23.7687266Z yarn: 1.22.22
+2026-12-12T10:04:23.7690470Z ##[endgroup]
+2026-12-12T10:04:23.7710326Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+2026-12-12T10:04:23.8854058Z /home/runner/.npm
+2026-12-12T10:04:23.9683195Z npm cache is not found
+2026-12-12T10:04:24.1033097Z ##[group]Run npm ci
+2026-12-12T10:04:24.1034105Z [36;1mnpm ci[0m
+2026-12-12T10:04:24.1086172Z shell: /usr/bin/bash -e {0}
+2026-12-12T10:04:24.1087182Z env:
+2026-12-12T10:04:24.1088210Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:24.1089862Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-12T10:04:24.1091506Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:24.1092994Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:24.1094488Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:24.1096128Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-12T10:04:24.1097418Z ##[endgroup]
+2026-12-12T10:04:25.0497265Z 
+2026-12-12T10:04:25.0506936Z added 3 packages, and audited 4 packages in 876ms
+2026-12-12T10:04:25.0507983Z 
+2026-12-12T10:04:25.0508410Z found 0 vulnerabilities
+2026-12-12T10:04:25.1959328Z ##[group]Run node --test tests/slo-calculator.test.js
+2026-12-12T10:04:25.1959835Z [36;1mnode --test tests/slo-calculator.test.js[0m
+2026-12-12T10:04:25.1995197Z shell: /usr/bin/bash -e {0}
+2026-12-12T10:04:25.1995536Z env:
+2026-12-12T10:04:25.1995944Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:25.1996416Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-12T10:04:25.1996873Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:25.1997302Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:25.1997883Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:25.1998333Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-12T10:04:25.1998704Z ##[endgroup]
+2026-12-12T10:04:25.2492517Z TAP version 13
+2026-12-12T10:04:25.2922106Z # Subtest: floors request budgets using the exact target percentage
+2026-12-12T10:04:25.2930423Z ok 1 - floors request budgets using the exact target percentage
+2026-12-12T10:04:25.2931484Z   ---
+2026-12-12T10:04:25.2932128Z   duration_ms: 1.796794
+2026-12-12T10:04:25.2932749Z   type: 'test'
+2026-12-12T10:04:25.2933302Z   ...
+2026-12-12T10:04:25.2934252Z # Subtest: uses observed traffic and an unrounded budget to calculate burn
+2026-12-12T10:04:25.2935590Z ok 2 - uses observed traffic and an unrounded budget to calculate burn
+2026-12-12T10:04:25.2940872Z   ---
+2026-12-12T10:04:25.2941586Z   duration_ms: 0.263943
+2026-12-12T10:04:25.2942223Z   type: 'test'
+2026-12-12T10:04:25.2942717Z   ...
+2026-12-12T10:04:25.2943659Z # Subtest: converts fractional time inputs using their individual units
+2026-12-12T10:04:25.2946092Z ok 3 - converts fractional time inputs using their individual units
+2026-12-12T10:04:25.2947077Z   ---
+2026-12-12T10:04:25.2947587Z   duration_ms: 0.38053
+2026-12-12T10:04:25.2948178Z   type: 'test'
+2026-12-12T10:04:25.2948651Z   ...
+2026-12-12T10:04:25.2950885Z # Subtest: preserves fractional time and separates consumption over budget
+2026-12-12T10:04:25.2952362Z ok 4 - preserves fractional time and separates consumption over budget
+2026-12-12T10:04:25.2953501Z   ---
+2026-12-12T10:04:25.2954606Z   duration_ms: 0.360943
+2026-12-12T10:04:25.2955618Z   type: 'test'
+2026-12-12T10:04:25.2956705Z   ...
+2026-12-12T10:04:25.2957797Z # Subtest: handles zero allowance and zero observation explicitly
+2026-12-12T10:04:25.2959200Z ok 5 - handles zero allowance and zero observation explicitly
+2026-12-12T10:04:25.2960252Z   ---
+2026-12-12T10:04:25.2961033Z   duration_ms: 0.232344
+2026-12-12T10:04:25.2961893Z   type: 'test'
+2026-12-12T10:04:25.2962565Z   ...
+2026-12-12T10:04:25.2963667Z # Subtest: rejects invalid field values and inconsistent observation windows
+2026-12-12T10:04:25.2965216Z ok 6 - rejects invalid field values and inconsistent observation windows
+2026-12-12T10:04:25.2966511Z   ---
+2026-12-12T10:04:25.2972260Z   duration_ms: 0.769517
+2026-12-12T10:04:25.2973578Z   type: 'test'
+2026-12-12T10:04:25.2974329Z   ...
+2026-12-12T10:04:25.3058347Z 1..6
+2026-12-12T10:04:25.3058868Z # tests 6
+2026-12-12T10:04:25.3059531Z # suites 0
+2026-12-12T10:04:25.3059923Z # pass 6
+2026-12-12T10:04:25.3060289Z # fail 0
+2026-12-12T10:04:25.3060657Z # cancelled 0
+2026-12-12T10:04:25.3061065Z # skipped 0
+2026-12-12T10:04:25.3061786Z # todo 0
+2026-12-12T10:04:25.3062269Z # duration_ms 69.558151
+2026-12-12T10:04:25.4022712Z ##[group]Run npx playwright install --with-deps chromium
+2026-12-12T10:04:25.4023264Z [36;1mnpx playwright install --with-deps chromium[0m
+2026-12-12T10:04:25.4058845Z shell: /usr/bin/bash -e {0}
+2026-12-12T10:04:25.4059147Z env:
+2026-12-12T10:04:25.4059461Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:25.4059954Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-12T10:04:25.4060435Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:25.4060870Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:25.4061320Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:25.4061752Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-12T10:04:25.4062109Z ##[endgroup]
+2026-12-12T10:04:26.2894256Z Installing dependencies...
+2026-12-12T10:04:26.3053303Z Switching to root user to install dependencies...
+2026-12-12T10:04:26.5007891Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-12T10:04:26.5557967Z Get:3 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-12T10:04:26.5970395Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-12T10:04:26.6027856Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-12T10:04:26.6147532Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-12T10:04:26.6205299Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-12T10:04:26.6320689Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [213 kB]
+2026-12-12T10:04:26.6776857Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+2026-12-12T10:04:26.6818571Z Get:9 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [198 kB]
+2026-12-12T10:04:26.7006854Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [992 kB]
+2026-12-12T10:04:26.7126702Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [220 kB]
+2026-12-12T10:04:26.7165255Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [478 kB]
+2026-12-12T10:04:26.7287776Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [161 kB]
+2026-12-12T10:04:26.7308508Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+2026-12-12T10:04:26.7341161Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+2026-12-12T10:04:26.7362219Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [18.5 kB]
+2026-12-12T10:04:26.7389915Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [2512 B]
+2026-12-12T10:04:26.7405160Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-backports/universe amd64v3 Packages [3144 B]
+2026-12-12T10:04:26.7499762Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [857 kB]
+2026-12-12T10:04:26.8017269Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [185 kB]
+2026-12-12T10:04:26.8027335Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [613 kB]
+2026-12-12T10:04:26.8060822Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [122 kB]
+2026-12-12T10:04:26.8079933Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [684 kB]
+2026-12-12T10:04:26.8121341Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [142 kB]
+2026-12-12T10:04:26.8138260Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-12T10:04:26.8150991Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-12T10:04:30.7639161Z Fetched 6192 kB in 1s (8934 kB/s)
+2026-12-12T10:04:31.5326938Z Reading package lists...
+2026-12-12T10:04:31.5608693Z Reading package lists...
+2026-12-12T10:04:31.7576355Z Building dependency tree...
+2026-12-12T10:04:31.7583657Z Reading state information...
+2026-12-12T10:04:31.8001070Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-12T10:04:31.8001969Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-12T10:04:31.8002690Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-12T10:04:31.8003364Z libatk1.0-0t64 set to manually installed.
+2026-12-12T10:04:31.8004044Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-12T10:04:31.8004706Z libatspi2.0-0t64 set to manually installed.
+2026-12-12T10:04:31.8005289Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-12T10:04:31.8006298Z libcairo2 set to manually installed.
+2026-12-12T10:04:31.8007058Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-12T10:04:31.8007716Z libglib2.0-0t64 set to manually installed.
+2026-12-12T10:04:31.8008337Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-12T10:04:31.8008817Z libnspr4 set to manually installed.
+2026-12-12T10:04:31.8009272Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-12T10:04:31.8009701Z libnss3 set to manually installed.
+2026-12-12T10:04:31.8010134Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-12-12T10:04:31.8010576Z libpango-1.0-0 set to manually installed.
+2026-12-12T10:04:31.8011050Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-12T10:04:31.8011490Z libx11-6 set to manually installed.
+2026-12-12T10:04:31.8011918Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-12T10:04:31.8012338Z libxcb1 set to manually installed.
+2026-12-12T10:04:31.8012805Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-12T10:04:31.8013288Z libxcomposite1 set to manually installed.
+2026-12-12T10:04:31.8013731Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-12T10:04:31.8014161Z libxdamage1 set to manually installed.
+2026-12-12T10:04:31.8014603Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-12T10:04:31.8015027Z libxext6 set to manually installed.
+2026-12-12T10:04:31.8015552Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-12T10:04:31.8016228Z libxfixes3 set to manually installed.
+2026-12-12T10:04:31.8016668Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-12T10:04:31.8017119Z libxkbcommon0 set to manually installed.
+2026-12-12T10:04:31.8017581Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-12T10:04:31.8018019Z libxrandr2 set to manually installed.
+2026-12-12T10:04:31.8018462Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-12T10:04:31.8019021Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-12T10:04:31.8019575Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-12T10:04:31.8020000Z libfontconfig1 set to manually installed.
+2026-12-12T10:04:31.8020456Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-12T10:04:31.8020889Z libfreetype6 set to manually installed.
+2026-12-12T10:04:31.8021344Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-12T10:04:31.8021794Z fonts-liberation set to manually installed.
+2026-12-12T10:04:31.8693122Z Solving dependencies...
+2026-12-12T10:04:31.9709285Z The following additional packages will be installed:
+2026-12-12T10:04:31.9710719Z   dbus dbus-bin dbus-broker dbus-daemon dbus-session-bus-common
+2026-12-12T10:04:31.9711776Z   dbus-system-bus-common libasound2-data libdrm-amdgpu1 libdrm-common
+2026-12-12T10:04:31.9720525Z   libdrm-intel1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium xfonts-encodings
+2026-12-12T10:04:31.9721279Z   xfonts-utils
+2026-12-12T10:04:31.9729957Z Recommended packages:
+2026-12-12T10:04:31.9730711Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-12T10:04:32.0084162Z The following NEW packages will be installed:
+2026-12-12T10:04:32.0084844Z   dbus-broker fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf
+2026-12-12T10:04:32.0092510Z   fonts-unifont fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings
+2026-12-12T10:04:32.0093016Z   xfonts-scalable xfonts-utils
+2026-12-12T10:04:32.0096318Z The following packages will be upgraded:
+2026-12-12T10:04:32.0097695Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-12T10:04:32.0098352Z   libasound2-data libasound2t64 libcups2t64 libdbus-1-3 libdrm-amdgpu1
+2026-12-12T10:04:32.0103326Z   libdrm-common libdrm-intel1 libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0
+2026-12-12T10:04:32.0104586Z   mesa-libgallium
+2026-12-12T10:04:32.0339817Z 17 upgraded, 10 newly installed, 0 to remove and 189 not upgraded.
+2026-12-12T10:04:32.0340320Z Need to get 36.0 MB of archives.
+2026-12-12T10:04:32.0340820Z After this operation, 84.9 MB of additional disk space will be used.
+2026-12-12T10:04:32.0341361Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-12T10:04:32.0550929Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-12T10:04:32.0821395Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-session-bus-common all 1.16.2-2ubuntu4.1 [49.7 kB]
+2026-12-12T10:04:32.0839012Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-daemon amd64 1.16.2-2ubuntu4.1 [120 kB]
+2026-12-12T10:04:32.0862989Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-bin amd64 1.16.2-2ubuntu4.1 [40.1 kB]
+2026-12-12T10:04:32.0879258Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-system-bus-common all 1.16.2-2ubuntu4.1 [51.1 kB]
+2026-12-12T10:04:32.0894882Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus amd64 1.16.2-2ubuntu4.1 [24.2 kB]
+2026-12-12T10:04:32.0910654Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdbus-1-3 amd64 1.16.2-2ubuntu4.1 [181 kB]
+2026-12-12T10:04:32.0935375Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-12T10:04:32.0948387Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-12T10:04:32.0963715Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 dbus-broker amd64 37-5 [155 kB]
+2026-12-12T10:04:32.0988036Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-12T10:04:32.1305260Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-12T10:04:32.1325579Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-12T10:04:32.1512851Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-12T10:04:32.1955621Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-12T10:04:32.1989021Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-12T10:04:32.2003732Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libcups2t64 amd64 2.4.16-1ubuntu1.6 [272 kB]
+2026-12-12T10:04:32.2031413Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-12T10:04:32.2511600Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-12T10:04:32.2528011Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-12T10:04:32.2541802Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-12T10:04:32.2563079Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-12T10:04:32.2582569Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-12T10:04:32.3234481Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-12T10:04:32.3280781Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-12T10:04:32.3303008Z Get:27 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-12T10:04:32.3339371Z Get:28 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-12T10:04:32.6692140Z Fetched 36.0 MB in 0s (114 MB/s)
+2026-12-12T10:04:32.6939474Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-12T10:04:32.7224393Z (Reading database ... 
+2026-12-12T10:04:32.7225055Z (Reading database ... 5%
+2026-12-12T10:04:32.7225832Z (Reading database ... 10%
+2026-12-12T10:04:32.7226345Z (Reading database ... 15%
+2026-12-12T10:04:32.7226902Z (Reading database ... 20%
+2026-12-12T10:04:32.7227200Z (Reading database ... 25%
+2026-12-12T10:04:32.7227521Z (Reading database ... 30%
+2026-12-12T10:04:32.7227816Z (Reading database ... 35%
+2026-12-12T10:04:32.7228102Z (Reading database ... 40%
+2026-12-12T10:04:32.7228384Z (Reading database ... 45%
+2026-12-12T10:04:32.7228665Z (Reading database ... 50%
+2026-12-12T10:04:32.7508452Z (Reading database ... 55%
+2026-12-12T10:04:32.7968477Z (Reading database ... 60%
+2026-12-12T10:04:32.8303453Z (Reading database ... 65%
+2026-12-12T10:04:32.8667405Z (Reading database ... 70%
+2026-12-12T10:04:32.9178541Z (Reading database ... 75%
+2026-12-12T10:04:33.0480465Z (Reading database ... 80%
+2026-12-12T10:04:33.2533890Z (Reading database ... 85%
+2026-12-12T10:04:33.4391860Z (Reading database ... 90%
+2026-12-12T10:04:33.6090083Z (Reading database ... 95%
+2026-12-12T10:04:33.6090768Z (Reading database ... 100%
+2026-12-12T10:04:33.6091375Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-12T10:04:33.6134122Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-12T10:04:33.6236663Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-12T10:04:33.7065590Z Preparing to unpack .../01-dbus-session-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+2026-12-12T10:04:33.7092066Z Unpacking dbus-session-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-12T10:04:33.7531180Z Preparing to unpack .../02-dbus-daemon_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-12T10:04:33.7564035Z Unpacking dbus-daemon (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-12T10:04:33.8114833Z Preparing to unpack .../03-dbus-bin_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-12T10:04:33.8137244Z Unpacking dbus-bin (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-12T10:04:33.8589311Z Preparing to unpack .../04-dbus-system-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+2026-12-12T10:04:33.8612855Z Unpacking dbus-system-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-12T10:04:33.9059488Z Preparing to unpack .../05-dbus_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-12T10:04:33.9159077Z Unpacking dbus (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-12T10:04:33.9639497Z Preparing to unpack .../06-libdbus-1-3_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-12T10:04:33.9685223Z Unpacking libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-12T10:04:34.0110171Z Preparing to unpack .../07-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-12T10:04:34.0132729Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-12T10:04:34.0548481Z Preparing to unpack .../08-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-12T10:04:34.0576360Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-12T10:04:34.0852626Z Selecting previously unselected package dbus-broker.
+2026-12-12T10:04:34.0993776Z Preparing to unpack .../09-dbus-broker_37-5_amd64v3.deb ...
+2026-12-12T10:04:34.1006467Z Unpacking dbus-broker (37-5) ...
+2026-12-12T10:04:34.1296530Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-12T10:04:34.1434727Z Preparing to unpack .../10-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-12T10:04:34.1443805Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-12T10:04:34.2308838Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-12T10:04:34.2450482Z Preparing to unpack .../11-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-12T10:04:34.2460171Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-12T10:04:34.2708176Z Selecting previously unselected package fonts-unifont.
+2026-12-12T10:04:34.2847969Z Preparing to unpack .../12-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-12T10:04:34.2857661Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-12T10:04:34.4020333Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-12T10:04:34.4159789Z Preparing to unpack .../13-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-12T10:04:34.4312438Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-12T10:04:34.5394520Z Preparing to unpack .../14-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-12T10:04:34.5422817Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-12T10:04:34.5886423Z Preparing to unpack .../15-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-12T10:04:34.5916285Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-12T10:04:34.6494068Z Preparing to unpack .../16-libcups2t64_2.4.16-1ubuntu1.6_amd64v3.deb ...
+2026-12-12T10:04:34.6520906Z Unpacking libcups2t64:amd64 (2.4.16-1ubuntu1.6) over (2.4.16-1ubuntu1.3) ...
+2026-12-12T10:04:34.6957875Z Preparing to unpack .../17-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-12T10:04:34.7001139Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-12T10:04:34.7396856Z Preparing to unpack .../18-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-12T10:04:34.7420810Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-12T10:04:34.7839089Z Preparing to unpack .../19-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-12T10:04:34.8041472Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-12T10:04:34.8612373Z Preparing to unpack .../20-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-12T10:04:34.8637115Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-12T10:04:34.9061338Z Preparing to unpack .../21-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-12T10:04:34.9088394Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-12T10:04:34.9555366Z Preparing to unpack .../22-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-12T10:04:34.9583007Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-12T10:04:35.1746132Z Selecting previously unselected package xfonts-encodings.
+2026-12-12T10:04:35.1887470Z Preparing to unpack .../23-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-12T10:04:35.1896431Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-12T10:04:35.2202446Z Selecting previously unselected package xfonts-utils.
+2026-12-12T10:04:35.2340389Z Preparing to unpack .../24-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-12T10:04:35.2349351Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-12T10:04:35.2687423Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-12T10:04:35.2823660Z Preparing to unpack .../25-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-12T10:04:35.2833390Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-12T10:04:35.3193901Z Selecting previously unselected package xfonts-scalable.
+2026-12-12T10:04:35.3333204Z Preparing to unpack .../26-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-12T10:04:35.3341544Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-12T10:04:35.3904393Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-12T10:04:35.4067550Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-12T10:04:35.4086757Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-12T10:04:35.4125098Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-12T10:04:35.4150031Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-12T10:04:35.4175566Z Setting up libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) ...
+2026-12-12T10:04:35.4197384Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-12T10:04:35.4219970Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-12T10:04:35.4291809Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-12T10:04:35.4309987Z Setting up dbus-session-bus-common (1.16.2-2ubuntu4.1) ...
+2026-12-12T10:04:35.4333598Z Setting up dbus-system-bus-common (1.16.2-2ubuntu4.1) ...
+2026-12-12T10:04:35.4405385Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-12T10:04:35.4427550Z Setting up libcups2t64:amd64 (2.4.16-1ubuntu1.6) ...
+2026-12-12T10:04:35.4448577Z Setting up dbus-bin (1.16.2-2ubuntu4.1) ...
+2026-12-12T10:04:35.4469969Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-12T10:04:35.4491527Z Setting up dbus-daemon (1.16.2-2ubuntu4.1) ...
+2026-12-12T10:04:35.4593444Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-12T10:04:35.4651170Z Setting up dbus (1.16.2-2ubuntu4.1) ...
+2026-12-12T10:04:35.4774077Z A reboot is required to replace the running dbus-daemon.
+2026-12-12T10:04:35.4774700Z Please reboot the system when convenient.
+2026-12-12T10:04:35.8413876Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-12T10:04:35.8438768Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-12T10:04:35.8968253Z Setting up dbus-broker (37-5) ...
+2026-12-12T10:04:35.9040996Z Replacing the running dbus-daemon with dbus-broker requires a reboot:
+2026-12-12T10:04:35.9041692Z please reboot the system when convenient.
+2026-12-12T10:04:36.0214305Z Created symlink '/etc/systemd/user/dbus.service' → '/usr/lib/systemd/user/dbus-broker.service'.
+2026-12-12T10:04:36.0215064Z 
+2026-12-12T10:04:36.1330643Z Created symlink '/etc/systemd/system/dbus.service' → '/usr/lib/systemd/system/dbus-broker.service'.
+2026-12-12T10:04:36.1331583Z 
+2026-12-12T10:04:36.1369296Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-12T10:04:36.1799473Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-12T10:04:36.1822425Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-12T10:04:36.1843509Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-12T10:04:36.1866420Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-12T10:04:36.1887839Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-12T10:04:36.1983339Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-12T10:04:36.2010191Z Processing triggers for systemd (259.9-0ubuntu0.1) ...
+2026-12-12T10:04:36.2302635Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-12T10:04:36.2326762Z Not building database; man-db/auto-update is not 'true'.
+2026-12-12T10:04:36.2345137Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-12T10:04:36.3175589Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-12T10:04:36.9302537Z 
+2026-12-12T10:04:36.9303749Z Running kernel seems to be up-to-date.
+2026-12-12T10:04:36.9304175Z 
+2026-12-12T10:04:36.9304338Z Restarting services...
+2026-12-12T10:04:36.9565076Z 
+2026-12-12T10:04:36.9565644Z Service restarts being deferred:
+2026-12-12T10:04:36.9568721Z  /etc/needrestart/restart.d/dbus.service
+2026-12-12T10:04:36.9569349Z  systemctl restart hosted-compute-agent.service
+2026-12-12T10:04:36.9569819Z  systemctl restart networkd-dispatcher.service
+2026-12-12T10:04:36.9570215Z 
+2026-12-12T10:04:36.9570389Z No containers need to be restarted.
+2026-12-12T10:04:36.9570595Z 
+2026-12-12T10:04:36.9576907Z No user sessions are running outdated binaries.
+2026-12-12T10:04:36.9577323Z 
+2026-12-12T10:04:36.9577838Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-12T10:04:38.3133259Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2026-12-12T10:04:38.6861134Z |                                                                                |   0% of 199.3 MiB
+2026-12-12T10:04:38.8699060Z |■■■■■■■■                                                                        |  10% of 199.3 MiB
+2026-12-12T10:04:38.9684110Z |■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+2026-12-12T10:04:39.0381462Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+2026-12-12T10:04:39.1095430Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+2026-12-12T10:04:39.1764764Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+2026-12-12T10:04:39.2414999Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+2026-12-12T10:04:39.3052164Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+2026-12-12T10:04:39.3680301Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+2026-12-12T10:04:39.4272896Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+2026-12-12T10:04:39.5056389Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+2026-12-12T10:04:42.2401696Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+2026-12-12T10:04:42.2405502Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-12T10:04:42.6887060Z |                                                                                |   0% of 2.2 MiB
+2026-12-12T10:04:42.6970416Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-12T10:04:42.7003261Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-12T10:04:42.7036454Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-12T10:04:42.7063565Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-12T10:04:42.7086638Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-12T10:04:42.7157958Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-12T10:04:42.7359040Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-12T10:04:42.7411737Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-12T10:04:42.7427054Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-12T10:04:42.7479717Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-12T10:04:42.8127061Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-12-12T10:04:42.8132283Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+2026-12-12T10:04:43.2249808Z |                                                                                |   0% of 125.7 MiB
+2026-12-12T10:04:43.4518695Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+2026-12-12T10:04:43.5210315Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+2026-12-12T10:04:43.5912684Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+2026-12-12T10:04:43.6412503Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+2026-12-12T10:04:43.6948961Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+2026-12-12T10:04:43.7397129Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+2026-12-12T10:04:43.7886110Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+2026-12-12T10:04:43.8413352Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+2026-12-12T10:04:43.8870346Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+2026-12-12T10:04:43.9301325Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+2026-12-12T10:04:45.8573750Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+2026-12-12T10:04:45.9069454Z ##[group]Run npm run test:browser
+2026-12-12T10:04:45.9069829Z [36;1mnpm run test:browser[0m
+2026-12-12T10:04:45.9103746Z shell: /usr/bin/bash -e {0}
+2026-12-12T10:04:45.9104008Z env:
+2026-12-12T10:04:45.9104290Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:45.9104745Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-12T10:04:45.9105200Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:45.9105608Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:45.9106270Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T10:04:45.9106706Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-12T10:04:45.9107039Z ##[endgroup]
+2026-12-12T10:04:46.0174428Z 
+2026-12-12T10:04:46.0175282Z > eks-compatibility-explorer@0.1.0 test:browser
+2026-12-12T10:04:46.0176106Z > playwright test
+2026-12-12T10:04:46.0176284Z 
+2026-12-12T10:04:47.3602341Z 
+2026-12-12T10:04:47.3603030Z Running 24 tests using 2 workers
+2026-12-12T10:04:47.3603334Z 
+2026-12-12T10:04:48.7237788Z [WebServer] 127.0.0.1 - - [12/Dec/2026 10:04:48] code 404, message Outside the project URL
+2026-12-12T10:04:48.8310465Z   ✓   2 tests/browser/explorer.spec.js:48:1 › loads the shipped data and static assets under the project URL (669ms)
+2026-12-12T10:04:53.7502337Z   ✘   1 tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1024px (5.5s)
+2026-12-12T10:04:54.3095960Z   ✘   3 tests/browser/explorer.spec.js:74:1 › filters the cluster view against its current EKS version and compares target releases (5.3s)
+2026-12-12T10:04:59.8724354Z   ✘   4 tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1280px (5.4s)
+2026-12-12T10:05:00.6686945Z   ✘   5 tests/browser/explorer.spec.js:128:1 › opens exact-version matrix evidence and restores focus after keyboard navigation (5.5s)
+2026-12-12T10:05:05.9879423Z   ✘   6 tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1366px (5.5s)
+2026-12-12T10:05:06.9219631Z   ✘   7 tests/browser/explorer.spec.js:170:1 › exports filtered cluster, comparison, and matrix Markdown with published sources and bounds (5.5s)
+2026-12-12T10:05:12.0522803Z   ✘   8 tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1440px (5.5s)
+2026-12-12T10:05:13.0415319Z   ✘   9 tests/browser/explorer.spec.js:217:1 › offers the same Markdown in a persistent manual-copy field after clipboard failure (5.5s)
+2026-12-12T10:05:18.0806865Z   ✘  10 tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1920px (5.4s)
+2026-12-12T10:05:19.0897633Z   ✘  11 tests/browser/explorer.spec.js:235:1 › renders untrusted record content as text and escapes Markdown table cells (5.4s)
+2026-12-12T10:05:20.3567812Z   ✓  13 tests/browser/slo.spec.js:32:1 › calculates a precise availability budget and uses elapsed time for burn rate on mobile (749ms)
+2026-12-12T10:05:21.1972983Z   ✓  14 tests/browser/slo.spec.js:65:1 › keeps exact request budgets and validates failed requests in a partial sample (825ms)
+2026-12-12T10:05:22.3966872Z   ✓  15 tests/browser/toolkit.spec.js:22:1 › shows published releases and links from VenKube to both Explorer views (1.2s)
+2026-12-12T10:05:22.9008906Z   ✓  16 tests/browser/toolkit.spec.js:80:1 › opens the explorer from the mobile landing without widening either page (487ms)
+2026-12-12T10:05:24.0455209Z   ✘  12 tests/browser/desktop.spec.js:86:1 › pins row and column headers and disables each scroll control at its boundary (5.4s)
+2026-12-12T10:05:30.0522560Z   ✘  18 tests/browser/desktop.spec.js:111:1 › uses a smaller regular-weight oldest line and labels EOL in matching and older records (5.4s)
+2026-12-12T10:05:36.3558022Z   ✘  19 tests/browser/desktop.spec.js:136:1 › provides canonical and social metadata for public routes (5.7s)
+2026-12-12T10:05:37.3000139Z   ✓  20 tests/browser/desktop.spec.js:154:1 › does not expose the disabled EKS upgrade guidance feature (390ms)
+2026-12-12T10:05:37.4826411Z   ✓  21 tests/browser/desktop.spec.js:161:1 › shows the branded 404 page for missing routes (165ms)
+2026-12-12T10:05:37.9747280Z   ✓  22 tests/browser/desktop.spec.js:168:1 › starts in a light theme and keeps the accessible dark-mode choice across reloads (479ms)
+2026-12-12T10:05:43.7278614Z   ✘  23 tests/browser/desktop.spec.js:189:1 › shows the theme toggle in the shared header on every route (5.7s)
+2026-12-12T10:05:53.0542484Z   ✘  17 tests/browser/utilities.spec.js:36:1 › opens the kubectl reference from the catalog and searches, filters, and copies commands (30.1s)
+2026-12-12T10:05:54.4887385Z   ✓  24 tests/browser/utilities.spec.js:72:1 › opens the timezone converter and converts UTC across DST and calendar-day boundaries (922ms)
+2026-12-12T10:05:54.5366082Z 
+2026-12-12T10:05:54.5373454Z 
+2026-12-12T10:05:54.5384221Z   1) tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1024px 
+2026-12-12T10:05:54.5385157Z 
+2026-12-12T10:05:54.5385579Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5386265Z 
+2026-12-12T10:05:54.5386731Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5387497Z     Expected: "1.35"
+2026-12-12T10:05:54.5387941Z     Received: "1.36"
+2026-12-12T10:05:54.5388406Z     Timeout:  5000ms
+2026-12-12T10:05:54.5388680Z 
+2026-12-12T10:05:54.5388859Z     Call log:
+2026-12-12T10:05:54.5389799Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5391101Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5392293Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5393042Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5393397Z 
+2026-12-12T10:05:54.5393408Z 
+2026-12-12T10:05:54.5394055Z       14 |   await page.route('**/matrix.json', route => route.fulfill({ json: syntheticSnapshot }));
+2026-12-12T10:05:54.5395022Z       15 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5396035Z     > 16 |   await expect(select(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5396758Z          |                              ^
+2026-12-12T10:05:54.5397348Z       17 |   await showMatrix(page);
+2026-12-12T10:05:54.5398065Z       18 |   await expect(scrollArea(page)).toBeVisible();
+2026-12-12T10:05:54.5398651Z       19 | }
+2026-12-12T10:05:54.5399707Z         at openMatrixFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:16:30)
+2026-12-12T10:05:54.5401282Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:48:5
+2026-12-12T10:05:54.5402017Z 
+2026-12-12T10:05:54.5402874Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5404339Z     work/browser-results/desktop-keeps-the-selected-913e4-ypography-compact-at-1024px/test-failed-1.png
+2026-12-12T10:05:54.5406139Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5406726Z 
+2026-12-12T10:05:54.5407617Z     Error Context: work/browser-results/desktop-keeps-the-selected-913e4-ypography-compact-at-1024px/error-context.md
+2026-12-12T10:05:54.5408571Z 
+2026-12-12T10:05:54.5409426Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5410847Z     work/browser-results/desktop-keeps-the-selected-913e4-ypography-compact-at-1024px/trace.zip
+2026-12-12T10:05:54.5412403Z     Usage:
+2026-12-12T10:05:54.5412611Z 
+2026-12-12T10:05:54.5413579Z         npx playwright show-trace work/browser-results/desktop-keeps-the-selected-913e4-ypography-compact-at-1024px/trace.zip
+2026-12-12T10:05:54.5414581Z 
+2026-12-12T10:05:54.5415651Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5416499Z 
+2026-12-12T10:05:54.5417665Z   2) tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1280px 
+2026-12-12T10:05:54.5418532Z 
+2026-12-12T10:05:54.5418897Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5419360Z 
+2026-12-12T10:05:54.5419874Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5420636Z     Expected: "1.35"
+2026-12-12T10:05:54.5421102Z     Received: "1.36"
+2026-12-12T10:05:54.5421536Z     Timeout:  5000ms
+2026-12-12T10:05:54.5421824Z 
+2026-12-12T10:05:54.5421984Z     Call log:
+2026-12-12T10:05:54.5422911Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5424153Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5425324Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5426310Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5426660Z 
+2026-12-12T10:05:54.5426670Z 
+2026-12-12T10:05:54.5427270Z       14 |   await page.route('**/matrix.json', route => route.fulfill({ json: syntheticSnapshot }));
+2026-12-12T10:05:54.5428168Z       15 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5428883Z     > 16 |   await expect(select(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5429439Z          |                              ^
+2026-12-12T10:05:54.5429760Z       17 |   await showMatrix(page);
+2026-12-12T10:05:54.5430127Z       18 |   await expect(scrollArea(page)).toBeVisible();
+2026-12-12T10:05:54.5430464Z       19 | }
+2026-12-12T10:05:54.5431025Z         at openMatrixFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:16:30)
+2026-12-12T10:05:54.5431814Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:48:5
+2026-12-12T10:05:54.5432196Z 
+2026-12-12T10:05:54.5432659Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5433419Z     work/browser-results/desktop-keeps-the-selected-4bb3c-ypography-compact-at-1280px/test-failed-1.png
+2026-12-12T10:05:54.5434212Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5434507Z 
+2026-12-12T10:05:54.5434977Z     Error Context: work/browser-results/desktop-keeps-the-selected-4bb3c-ypography-compact-at-1280px/error-context.md
+2026-12-12T10:05:54.5435503Z 
+2026-12-12T10:05:54.5436325Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5437949Z     work/browser-results/desktop-keeps-the-selected-4bb3c-ypography-compact-at-1280px/trace.zip
+2026-12-12T10:05:54.5438537Z     Usage:
+2026-12-12T10:05:54.5438698Z 
+2026-12-12T10:05:54.5439421Z         npx playwright show-trace work/browser-results/desktop-keeps-the-selected-4bb3c-ypography-compact-at-1280px/trace.zip
+2026-12-12T10:05:54.5439954Z 
+2026-12-12T10:05:54.5440468Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5440774Z 
+2026-12-12T10:05:54.5441272Z   3) tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1366px 
+2026-12-12T10:05:54.5441714Z 
+2026-12-12T10:05:54.5441899Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5442141Z 
+2026-12-12T10:05:54.5442381Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5442783Z     Expected: "1.35"
+2026-12-12T10:05:54.5443018Z     Received: "1.36"
+2026-12-12T10:05:54.5443238Z     Timeout:  5000ms
+2026-12-12T10:05:54.5443372Z 
+2026-12-12T10:05:54.5443457Z     Call log:
+2026-12-12T10:05:54.5444081Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5444750Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5445321Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5445993Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5446196Z 
+2026-12-12T10:05:54.5446202Z 
+2026-12-12T10:05:54.5446534Z       14 |   await page.route('**/matrix.json', route => route.fulfill({ json: syntheticSnapshot }));
+2026-12-12T10:05:54.5447044Z       15 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5447454Z     > 16 |   await expect(select(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5447805Z          |                              ^
+2026-12-12T10:05:54.5448119Z       17 |   await showMatrix(page);
+2026-12-12T10:05:54.5448465Z       18 |   await expect(scrollArea(page)).toBeVisible();
+2026-12-12T10:05:54.5448777Z       19 | }
+2026-12-12T10:05:54.5449319Z         at openMatrixFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:16:30)
+2026-12-12T10:05:54.5450113Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:48:5
+2026-12-12T10:05:54.5450491Z 
+2026-12-12T10:05:54.5450909Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5451668Z     work/browser-results/desktop-keeps-the-selected-a9f4d-ypography-compact-at-1366px/test-failed-1.png
+2026-12-12T10:05:54.5452457Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5452744Z 
+2026-12-12T10:05:54.5453203Z     Error Context: work/browser-results/desktop-keeps-the-selected-a9f4d-ypography-compact-at-1366px/error-context.md
+2026-12-12T10:05:54.5453880Z 
+2026-12-12T10:05:54.5454287Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5454992Z     work/browser-results/desktop-keeps-the-selected-a9f4d-ypography-compact-at-1366px/trace.zip
+2026-12-12T10:05:54.5455503Z     Usage:
+2026-12-12T10:05:54.5455621Z 
+2026-12-12T10:05:54.5456353Z         npx playwright show-trace work/browser-results/desktop-keeps-the-selected-a9f4d-ypography-compact-at-1366px/trace.zip
+2026-12-12T10:05:54.5456870Z 
+2026-12-12T10:05:54.5457227Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5457515Z 
+2026-12-12T10:05:54.5457991Z   4) tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1440px 
+2026-12-12T10:05:54.5458425Z 
+2026-12-12T10:05:54.5458602Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5458849Z 
+2026-12-12T10:05:54.5459090Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5459466Z     Expected: "1.35"
+2026-12-12T10:05:54.5459692Z     Received: "1.36"
+2026-12-12T10:05:54.5459911Z     Timeout:  5000ms
+2026-12-12T10:05:54.5460045Z 
+2026-12-12T10:05:54.5460132Z     Call log:
+2026-12-12T10:05:54.5460753Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5461414Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5461978Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5462360Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5462543Z 
+2026-12-12T10:05:54.5462549Z 
+2026-12-12T10:05:54.5462875Z       14 |   await page.route('**/matrix.json', route => route.fulfill({ json: syntheticSnapshot }));
+2026-12-12T10:05:54.5463372Z       15 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5463750Z     > 16 |   await expect(select(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5464100Z          |                              ^
+2026-12-12T10:05:54.5464399Z       17 |   await showMatrix(page);
+2026-12-12T10:05:54.5464752Z       18 |   await expect(scrollArea(page)).toBeVisible();
+2026-12-12T10:05:54.5465065Z       19 | }
+2026-12-12T10:05:54.5465615Z         at openMatrixFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:16:30)
+2026-12-12T10:05:54.5466739Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:48:5
+2026-12-12T10:05:54.5467133Z 
+2026-12-12T10:05:54.5467544Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5468313Z     work/browser-results/desktop-keeps-the-selected-3fe25-ypography-compact-at-1440px/test-failed-1.png
+2026-12-12T10:05:54.5469098Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5469402Z 
+2026-12-12T10:05:54.5469855Z     Error Context: work/browser-results/desktop-keeps-the-selected-3fe25-ypography-compact-at-1440px/error-context.md
+2026-12-12T10:05:54.5470347Z 
+2026-12-12T10:05:54.5470733Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5471455Z     work/browser-results/desktop-keeps-the-selected-3fe25-ypography-compact-at-1440px/trace.zip
+2026-12-12T10:05:54.5471957Z     Usage:
+2026-12-12T10:05:54.5472072Z 
+2026-12-12T10:05:54.5472545Z         npx playwright show-trace work/browser-results/desktop-keeps-the-selected-3fe25-ypography-compact-at-1440px/trace.zip
+2026-12-12T10:05:54.5473060Z 
+2026-12-12T10:05:54.5473403Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5473687Z 
+2026-12-12T10:05:54.5474164Z   5) tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1920px 
+2026-12-12T10:05:54.5474775Z 
+2026-12-12T10:05:54.5474951Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5475189Z 
+2026-12-12T10:05:54.5475417Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5476122Z     Expected: "1.35"
+2026-12-12T10:05:54.5476660Z     Received: "1.36"
+2026-12-12T10:05:54.5476913Z     Timeout:  5000ms
+2026-12-12T10:05:54.5477048Z 
+2026-12-12T10:05:54.5477136Z     Call log:
+2026-12-12T10:05:54.5477617Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5478267Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5478854Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5479249Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5479439Z 
+2026-12-12T10:05:54.5479445Z 
+2026-12-12T10:05:54.5479769Z       14 |   await page.route('**/matrix.json', route => route.fulfill({ json: syntheticSnapshot }));
+2026-12-12T10:05:54.5480282Z       15 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5480654Z     > 16 |   await expect(select(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5481039Z          |                              ^
+2026-12-12T10:05:54.5481363Z       17 |   await showMatrix(page);
+2026-12-12T10:05:54.5481711Z       18 |   await expect(scrollArea(page)).toBeVisible();
+2026-12-12T10:05:54.5482023Z       19 | }
+2026-12-12T10:05:54.5482576Z         at openMatrixFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:16:30)
+2026-12-12T10:05:54.5483355Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:48:5
+2026-12-12T10:05:54.5483731Z 
+2026-12-12T10:05:54.5484135Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5484893Z     work/browser-results/desktop-keeps-the-selected-bbaf4-ypography-compact-at-1920px/test-failed-1.png
+2026-12-12T10:05:54.5485914Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5486212Z 
+2026-12-12T10:05:54.5486703Z     Error Context: work/browser-results/desktop-keeps-the-selected-bbaf4-ypography-compact-at-1920px/error-context.md
+2026-12-12T10:05:54.5487213Z 
+2026-12-12T10:05:54.5487615Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5488336Z     work/browser-results/desktop-keeps-the-selected-bbaf4-ypography-compact-at-1920px/trace.zip
+2026-12-12T10:05:54.5488835Z     Usage:
+2026-12-12T10:05:54.5488946Z 
+2026-12-12T10:05:54.5489428Z         npx playwright show-trace work/browser-results/desktop-keeps-the-selected-bbaf4-ypography-compact-at-1920px/trace.zip
+2026-12-12T10:05:54.5489948Z 
+2026-12-12T10:05:54.5490284Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5490742Z 
+2026-12-12T10:05:54.5491253Z   6) tests/browser/desktop.spec.js:86:1 › pins row and column headers and disables each scroll control at its boundary 
+2026-12-12T10:05:54.5491693Z 
+2026-12-12T10:05:54.5491877Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5492117Z 
+2026-12-12T10:05:54.5492468Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5492860Z     Expected: "1.35"
+2026-12-12T10:05:54.5493087Z     Received: "1.36"
+2026-12-12T10:05:54.5493307Z     Timeout:  5000ms
+2026-12-12T10:05:54.5493433Z 
+2026-12-12T10:05:54.5493523Z     Call log:
+2026-12-12T10:05:54.5494000Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5494646Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5495207Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5495596Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5496010Z 
+2026-12-12T10:05:54.5496016Z 
+2026-12-12T10:05:54.5496354Z       14 |   await page.route('**/matrix.json', route => route.fulfill({ json: syntheticSnapshot }));
+2026-12-12T10:05:54.5496861Z       15 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5497236Z     > 16 |   await expect(select(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5497594Z          |                              ^
+2026-12-12T10:05:54.5497891Z       17 |   await showMatrix(page);
+2026-12-12T10:05:54.5498236Z       18 |   await expect(scrollArea(page)).toBeVisible();
+2026-12-12T10:05:54.5498545Z       19 | }
+2026-12-12T10:05:54.5499085Z         at openMatrixFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:16:30)
+2026-12-12T10:05:54.5499870Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:87:3
+2026-12-12T10:05:54.5500246Z 
+2026-12-12T10:05:54.5500651Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5501399Z     work/browser-results/desktop-pins-row-and-colum-1137a-oll-control-at-its-boundary/test-failed-1.png
+2026-12-12T10:05:54.5502180Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5502467Z 
+2026-12-12T10:05:54.5502930Z     Error Context: work/browser-results/desktop-pins-row-and-colum-1137a-oll-control-at-its-boundary/error-context.md
+2026-12-12T10:05:54.5503417Z 
+2026-12-12T10:05:54.5503807Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5504507Z     work/browser-results/desktop-pins-row-and-colum-1137a-oll-control-at-its-boundary/trace.zip
+2026-12-12T10:05:54.5504994Z     Usage:
+2026-12-12T10:05:54.5505150Z 
+2026-12-12T10:05:54.5506051Z         npx playwright show-trace work/browser-results/desktop-pins-row-and-colum-1137a-oll-control-at-its-boundary/trace.zip
+2026-12-12T10:05:54.5507062Z 
+2026-12-12T10:05:54.5507469Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5507774Z 
+2026-12-12T10:05:54.5508346Z   7) tests/browser/desktop.spec.js:111:1 › uses a smaller regular-weight oldest line and labels EOL in matching and older records 
+2026-12-12T10:05:54.5508869Z 
+2026-12-12T10:05:54.5509058Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5509294Z 
+2026-12-12T10:05:54.5509535Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5509923Z     Expected: "1.35"
+2026-12-12T10:05:54.5510156Z     Received: "1.36"
+2026-12-12T10:05:54.5510382Z     Timeout:  5000ms
+2026-12-12T10:05:54.5510519Z 
+2026-12-12T10:05:54.5510611Z     Call log:
+2026-12-12T10:05:54.5511100Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5511751Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5512329Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5512721Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5512907Z 
+2026-12-12T10:05:54.5512913Z 
+2026-12-12T10:05:54.5513384Z       14 |   await page.route('**/matrix.json', route => route.fulfill({ json: syntheticSnapshot }));
+2026-12-12T10:05:54.5513911Z       15 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5514293Z     > 16 |   await expect(select(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5514647Z          |                              ^
+2026-12-12T10:05:54.5514953Z       17 |   await showMatrix(page);
+2026-12-12T10:05:54.5515300Z       18 |   await expect(scrollArea(page)).toBeVisible();
+2026-12-12T10:05:54.5515613Z       19 | }
+2026-12-12T10:05:54.5516459Z         at openMatrixFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:16:30)
+2026-12-12T10:05:54.5517294Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:112:3
+2026-12-12T10:05:54.5517690Z 
+2026-12-12T10:05:54.5518109Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5518878Z     work/browser-results/desktop-uses-a-smaller-reg-89eae--matching-and-older-records/test-failed-1.png
+2026-12-12T10:05:54.5519678Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5519963Z 
+2026-12-12T10:05:54.5520419Z     Error Context: work/browser-results/desktop-uses-a-smaller-reg-89eae--matching-and-older-records/error-context.md
+2026-12-12T10:05:54.5520910Z 
+2026-12-12T10:05:54.5521295Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5522007Z     work/browser-results/desktop-uses-a-smaller-reg-89eae--matching-and-older-records/trace.zip
+2026-12-12T10:05:54.5522504Z     Usage:
+2026-12-12T10:05:54.5522630Z 
+2026-12-12T10:05:54.5523118Z         npx playwright show-trace work/browser-results/desktop-uses-a-smaller-reg-89eae--matching-and-older-records/trace.zip
+2026-12-12T10:05:54.5523638Z 
+2026-12-12T10:05:54.5523976Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5524269Z 
+2026-12-12T10:05:54.5524697Z   8) tests/browser/desktop.spec.js:136:1 › provides canonical and social metadata for public routes 
+2026-12-12T10:05:54.5525082Z 
+2026-12-12T10:05:54.5525262Z     Error: expect(locator).toHaveCount(expected) failed
+2026-12-12T10:05:54.5525493Z 
+2026-12-12T10:05:54.5525654Z     Locator:  locator('meta[name="description"]')
+2026-12-12T10:05:54.5526180Z     Expected: 1
+2026-12-12T10:05:54.5526395Z     Received: 0
+2026-12-12T10:05:54.5526611Z     Timeout:  5000ms
+2026-12-12T10:05:54.5526745Z 
+2026-12-12T10:05:54.5526837Z     Call log:
+2026-12-12T10:05:54.5527228Z       - Expect "toHaveCount" locator('meta[name="description"]') with timeout 5000ms
+2026-12-12T10:05:54.5527881Z       - waiting for locator('meta[name="description"]')
+2026-12-12T10:05:54.5528299Z         14 × locator resolved to 0 elements
+2026-12-12T10:05:54.5528628Z            - unexpected value "0"
+2026-12-12T10:05:54.5528802Z 
+2026-12-12T10:05:54.5528807Z 
+2026-12-12T10:05:54.5529193Z       146 |   for (const [route, canonical] of routes) {
+2026-12-12T10:05:54.5529554Z       147 |     await page.goto(route);
+2026-12-12T10:05:54.5529996Z     > 148 |     await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+2026-12-12T10:05:54.5530474Z           |                                                            ^
+2026-12-12T10:05:54.5531022Z       149 |     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+2026-12-12T10:05:54.5531652Z       150 |     await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+2026-12-12T10:05:54.5532054Z       151 |   }
+2026-12-12T10:05:54.5532508Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:148:60
+2026-12-12T10:05:54.5532906Z 
+2026-12-12T10:05:54.5533316Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5534065Z     work/browser-results/desktop-provides-canonical-e15f5--metadata-for-public-routes/test-failed-1.png
+2026-12-12T10:05:54.5534862Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5535454Z 
+2026-12-12T10:05:54.5536143Z     Error Context: work/browser-results/desktop-provides-canonical-e15f5--metadata-for-public-routes/error-context.md
+2026-12-12T10:05:54.5536656Z 
+2026-12-12T10:05:54.5537073Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5537790Z     work/browser-results/desktop-provides-canonical-e15f5--metadata-for-public-routes/trace.zip
+2026-12-12T10:05:54.5538284Z     Usage:
+2026-12-12T10:05:54.5538401Z 
+2026-12-12T10:05:54.5538928Z         npx playwright show-trace work/browser-results/desktop-provides-canonical-e15f5--metadata-for-public-routes/trace.zip
+2026-12-12T10:05:54.5539449Z 
+2026-12-12T10:05:54.5539792Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5540074Z 
+2026-12-12T10:05:54.5540514Z   9) tests/browser/desktop.spec.js:189:1 › shows the theme toggle in the shared header on every route 
+2026-12-12T10:05:54.5540903Z 
+2026-12-12T10:05:54.5541053Z     Error: expect(locator).toBeVisible() failed
+2026-12-12T10:05:54.5541270Z 
+2026-12-12T10:05:54.5541595Z     Locator: locator('.product-actions').getByRole('button', { name: 'Dark mode', exact: true })
+2026-12-12T10:05:54.5542100Z     Expected: visible
+2026-12-12T10:05:54.5542331Z     Timeout: 5000ms
+2026-12-12T10:05:54.5542584Z     Error: element(s) not found
+2026-12-12T10:05:54.5542755Z 
+2026-12-12T10:05:54.5542838Z     Call log:
+2026-12-12T10:05:54.5543404Z       - Expect "toBeVisible" locator('.product-actions').getByRole('button', { name: 'Dark mode', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5544408Z       - waiting for locator('.product-actions').getByRole('button', { name: 'Dark mode', exact: true })
+2026-12-12T10:05:54.5544792Z 
+2026-12-12T10:05:54.5544803Z 
+2026-12-12T10:05:54.5544937Z       202 |     await page.goto(route);
+2026-12-12T10:05:54.5545521Z       203 |     const toggle = page.locator('.product-actions').getByRole('button', { name: 'Dark mode', exact: true });
+2026-12-12T10:05:54.5546435Z     > 204 |     await expect(toggle).toBeVisible();
+2026-12-12T10:05:54.5546773Z           |                          ^
+2026-12-12T10:05:54.5547072Z       205 |     await toggle.click();
+2026-12-12T10:05:54.5547527Z       206 |     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+2026-12-12T10:05:54.5547939Z       207 |   }
+2026-12-12T10:05:54.5548408Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/desktop.spec.js:204:26
+2026-12-12T10:05:54.5548853Z 
+2026-12-12T10:05:54.5549279Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5550026Z     work/browser-results/desktop-shows-the-theme-to-e72a7-hared-header-on-every-route/test-failed-1.png
+2026-12-12T10:05:54.5551551Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5552090Z 
+2026-12-12T10:05:54.5552904Z     Error Context: work/browser-results/desktop-shows-the-theme-to-e72a7-hared-header-on-every-route/error-context.md
+2026-12-12T10:05:54.5553413Z 
+2026-12-12T10:05:54.5553853Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5554570Z     work/browser-results/desktop-shows-the-theme-to-e72a7-hared-header-on-every-route/trace.zip
+2026-12-12T10:05:54.5555071Z     Usage:
+2026-12-12T10:05:54.5555190Z 
+2026-12-12T10:05:54.5555904Z         npx playwright show-trace work/browser-results/desktop-shows-the-theme-to-e72a7-hared-header-on-every-route/trace.zip
+2026-12-12T10:05:54.5556456Z 
+2026-12-12T10:05:54.5556813Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5557108Z 
+2026-12-12T10:05:54.5557660Z   10) tests/browser/explorer.spec.js:74:1 › filters the cluster view against its current EKS version and compares target releases 
+2026-12-12T10:05:54.5558145Z 
+2026-12-12T10:05:54.5558330Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5558561Z 
+2026-12-12T10:05:54.5558804Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5559186Z     Expected: "1.35"
+2026-12-12T10:05:54.5559418Z     Received: "1.36"
+2026-12-12T10:05:54.5559632Z     Timeout:  5000ms
+2026-12-12T10:05:54.5559762Z 
+2026-12-12T10:05:54.5559854Z     Call log:
+2026-12-12T10:05:54.5560333Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5561176Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5561745Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5562131Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5562322Z 
+2026-12-12T10:05:54.5562327Z 
+2026-12-12T10:05:54.5562624Z       17 |   await page.route('**/matrix.json', route => route.fulfill({ json: snapshot }));
+2026-12-12T10:05:54.5563099Z       18 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5563462Z     > 19 |   await expect(eks(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5563803Z          |                           ^
+2026-12-12T10:05:54.5564236Z       20 |   await expect(cluster(page)).toContainText(snapshot.components[0].name);
+2026-12-12T10:05:54.5564644Z       21 | }
+2026-12-12T10:05:54.5564842Z       22 |
+2026-12-12T10:05:54.5565358Z         at openFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:19:27)
+2026-12-12T10:05:54.5566363Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:75:3
+2026-12-12T10:05:54.5566752Z 
+2026-12-12T10:05:54.5567167Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5568066Z     work/browser-results/explorer-filters-the-clust-9e3f0-nd-compares-target-releases/test-failed-1.png
+2026-12-12T10:05:54.5568871Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5569160Z 
+2026-12-12T10:05:54.5569614Z     Error Context: work/browser-results/explorer-filters-the-clust-9e3f0-nd-compares-target-releases/error-context.md
+2026-12-12T10:05:54.5570108Z 
+2026-12-12T10:05:54.5570499Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5571208Z     work/browser-results/explorer-filters-the-clust-9e3f0-nd-compares-target-releases/trace.zip
+2026-12-12T10:05:54.5571717Z     Usage:
+2026-12-12T10:05:54.5571834Z 
+2026-12-12T10:05:54.5572308Z         npx playwright show-trace work/browser-results/explorer-filters-the-clust-9e3f0-nd-compares-target-releases/trace.zip
+2026-12-12T10:05:54.5572823Z 
+2026-12-12T10:05:54.5573176Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5573458Z 
+2026-12-12T10:05:54.5573984Z   11) tests/browser/explorer.spec.js:128:1 › opens exact-version matrix evidence and restores focus after keyboard navigation 
+2026-12-12T10:05:54.5574462Z 
+2026-12-12T10:05:54.5574636Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5574872Z 
+2026-12-12T10:05:54.5575102Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5575490Z     Expected: "1.35"
+2026-12-12T10:05:54.5575929Z     Received: "1.36"
+2026-12-12T10:05:54.5576233Z     Timeout:  5000ms
+2026-12-12T10:05:54.5576374Z 
+2026-12-12T10:05:54.5576474Z     Call log:
+2026-12-12T10:05:54.5576964Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5577625Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5578200Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5578586Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5578791Z 
+2026-12-12T10:05:54.5578797Z 
+2026-12-12T10:05:54.5579077Z       17 |   await page.route('**/matrix.json', route => route.fulfill({ json: snapshot }));
+2026-12-12T10:05:54.5579549Z       18 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5579915Z     > 19 |   await expect(eks(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5580255Z          |                           ^
+2026-12-12T10:05:54.5580688Z       20 |   await expect(cluster(page)).toContainText(snapshot.components[0].name);
+2026-12-12T10:05:54.5581087Z       21 | }
+2026-12-12T10:05:54.5581442Z       22 |
+2026-12-12T10:05:54.5581988Z         at openFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:19:27)
+2026-12-12T10:05:54.5582759Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:129:3
+2026-12-12T10:05:54.5583148Z 
+2026-12-12T10:05:54.5583663Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5584428Z     work/browser-results/explorer-opens-exact-versi-3d6f2-s-after-keyboard-navigation/test-failed-1.png
+2026-12-12T10:05:54.5585835Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5586440Z 
+2026-12-12T10:05:54.5587136Z     Error Context: work/browser-results/explorer-opens-exact-versi-3d6f2-s-after-keyboard-navigation/error-context.md
+2026-12-12T10:05:54.5587655Z 
+2026-12-12T10:05:54.5588099Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5588851Z     work/browser-results/explorer-opens-exact-versi-3d6f2-s-after-keyboard-navigation/trace.zip
+2026-12-12T10:05:54.5589354Z     Usage:
+2026-12-12T10:05:54.5589470Z 
+2026-12-12T10:05:54.5589977Z         npx playwright show-trace work/browser-results/explorer-opens-exact-versi-3d6f2-s-after-keyboard-navigation/trace.zip
+2026-12-12T10:05:54.5590493Z 
+2026-12-12T10:05:54.5590835Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5591123Z 
+2026-12-12T10:05:54.5591703Z   12) tests/browser/explorer.spec.js:170:1 › exports filtered cluster, comparison, and matrix Markdown with published sources and bounds 
+2026-12-12T10:05:54.5592208Z 
+2026-12-12T10:05:54.5592391Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5592628Z 
+2026-12-12T10:05:54.5592860Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5593244Z     Expected: "1.35"
+2026-12-12T10:05:54.5593487Z     Received: "1.36"
+2026-12-12T10:05:54.5593705Z     Timeout:  5000ms
+2026-12-12T10:05:54.5593834Z 
+2026-12-12T10:05:54.5593924Z     Call log:
+2026-12-12T10:05:54.5594400Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5595053Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5595618Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5597515Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5597766Z 
+2026-12-12T10:05:54.5597773Z 
+2026-12-12T10:05:54.5598113Z       17 |   await page.route('**/matrix.json', route => route.fulfill({ json: snapshot }));
+2026-12-12T10:05:54.5598635Z       18 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5599025Z     > 19 |   await expect(eks(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5599382Z          |                           ^
+2026-12-12T10:05:54.5600267Z       20 |   await expect(cluster(page)).toContainText(snapshot.components[0].name);
+2026-12-12T10:05:54.5600689Z       21 | }
+2026-12-12T10:05:54.5600889Z       22 |
+2026-12-12T10:05:54.5601415Z         at openFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:19:27)
+2026-12-12T10:05:54.5602201Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:172:3
+2026-12-12T10:05:54.5602590Z 
+2026-12-12T10:05:54.5603053Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5603817Z     work/browser-results/explorer-exports-filtered--43f74-ublished-sources-and-bounds/test-failed-1.png
+2026-12-12T10:05:54.5604619Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5604917Z 
+2026-12-12T10:05:54.5605380Z     Error Context: work/browser-results/explorer-exports-filtered--43f74-ublished-sources-and-bounds/error-context.md
+2026-12-12T10:05:54.5606278Z 
+2026-12-12T10:05:54.5606717Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5607541Z     work/browser-results/explorer-exports-filtered--43f74-ublished-sources-and-bounds/trace.zip
+2026-12-12T10:05:54.5608044Z     Usage:
+2026-12-12T10:05:54.5608351Z 
+2026-12-12T10:05:54.5608858Z         npx playwright show-trace work/browser-results/explorer-exports-filtered--43f74-ublished-sources-and-bounds/trace.zip
+2026-12-12T10:05:54.5609374Z 
+2026-12-12T10:05:54.5609737Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5610031Z 
+2026-12-12T10:05:54.5610565Z   13) tests/browser/explorer.spec.js:217:1 › offers the same Markdown in a persistent manual-copy field after clipboard failure 
+2026-12-12T10:05:54.5611041Z 
+2026-12-12T10:05:54.5611222Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5611466Z 
+2026-12-12T10:05:54.5611705Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5612086Z     Expected: "1.35"
+2026-12-12T10:05:54.5612309Z     Received: "1.36"
+2026-12-12T10:05:54.5612525Z     Timeout:  5000ms
+2026-12-12T10:05:54.5612661Z 
+2026-12-12T10:05:54.5612751Z     Call log:
+2026-12-12T10:05:54.5613235Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5613877Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5614434Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5614821Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5615006Z 
+2026-12-12T10:05:54.5615012Z 
+2026-12-12T10:05:54.5615302Z       17 |   await page.route('**/matrix.json', route => route.fulfill({ json: snapshot }));
+2026-12-12T10:05:54.5616063Z       18 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5616505Z     > 19 |   await expect(eks(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5616855Z          |                           ^
+2026-12-12T10:05:54.5617298Z       20 |   await expect(cluster(page)).toContainText(snapshot.components[0].name);
+2026-12-12T10:05:54.5617701Z       21 | }
+2026-12-12T10:05:54.5617895Z       22 |
+2026-12-12T10:05:54.5618410Z         at openFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:19:27)
+2026-12-12T10:05:54.5619172Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:219:3
+2026-12-12T10:05:54.5619558Z 
+2026-12-12T10:05:54.5620007Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5620786Z     work/browser-results/explorer-offers-the-same-M-fc9d3-eld-after-clipboard-failure/test-failed-1.png
+2026-12-12T10:05:54.5621575Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5622036Z 
+2026-12-12T10:05:54.5622490Z     Error Context: work/browser-results/explorer-offers-the-same-M-fc9d3-eld-after-clipboard-failure/error-context.md
+2026-12-12T10:05:54.5622987Z 
+2026-12-12T10:05:54.5623379Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5624209Z     work/browser-results/explorer-offers-the-same-M-fc9d3-eld-after-clipboard-failure/trace.zip
+2026-12-12T10:05:54.5624712Z     Usage:
+2026-12-12T10:05:54.5624828Z 
+2026-12-12T10:05:54.5625301Z         npx playwright show-trace work/browser-results/explorer-offers-the-same-M-fc9d3-eld-after-clipboard-failure/trace.zip
+2026-12-12T10:05:54.5626044Z 
+2026-12-12T10:05:54.5626407Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5626696Z 
+2026-12-12T10:05:54.5627196Z   14) tests/browser/explorer.spec.js:235:1 › renders untrusted record content as text and escapes Markdown table cells 
+2026-12-12T10:05:54.5627656Z 
+2026-12-12T10:05:54.5627830Z     Error: expect(locator).toHaveValue(expected) failed
+2026-12-12T10:05:54.5628064Z 
+2026-12-12T10:05:54.5628299Z     Locator:  getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5628690Z     Expected: "1.35"
+2026-12-12T10:05:54.5628960Z     Received: "1.36"
+2026-12-12T10:05:54.5629197Z     Timeout:  5000ms
+2026-12-12T10:05:54.5629335Z 
+2026-12-12T10:05:54.5629419Z     Call log:
+2026-12-12T10:05:54.5629909Z       - Expect "toHaveValue" getByRole('combobox', { name: 'EKS version', exact: true }) with timeout 5000ms
+2026-12-12T10:05:54.5630566Z       - waiting for getByRole('combobox', { name: 'EKS version', exact: true })
+2026-12-12T10:05:54.5631135Z         14 × locator resolved to <select id="eks-select">…</select>
+2026-12-12T10:05:54.5631522Z            - unexpected value "1.36"
+2026-12-12T10:05:54.5631712Z 
+2026-12-12T10:05:54.5631718Z 
+2026-12-12T10:05:54.5632006Z       17 |   await page.route('**/matrix.json', route => route.fulfill({ json: snapshot }));
+2026-12-12T10:05:54.5632491Z       18 |   await page.goto('./explorer/');
+2026-12-12T10:05:54.5632855Z     > 19 |   await expect(eks(page)).toHaveValue('1.35');
+2026-12-12T10:05:54.5633204Z          |                           ^
+2026-12-12T10:05:54.5633642Z       20 |   await expect(cluster(page)).toContainText(snapshot.components[0].name);
+2026-12-12T10:05:54.5634042Z       21 | }
+2026-12-12T10:05:54.5634244Z       22 |
+2026-12-12T10:05:54.5634753Z         at openFixture (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:19:27)
+2026-12-12T10:05:54.5635513Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/explorer.spec.js:244:3
+2026-12-12T10:05:54.5636097Z 
+2026-12-12T10:05:54.5636502Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5637293Z     work/browser-results/explorer-renders-untrusted-4eaf0-scapes-Markdown-table-cells/test-failed-1.png
+2026-12-12T10:05:54.5638345Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5638806Z 
+2026-12-12T10:05:54.5639675Z     Error Context: work/browser-results/explorer-renders-untrusted-4eaf0-scapes-Markdown-table-cells/error-context.md
+2026-12-12T10:05:54.5640552Z 
+2026-12-12T10:05:54.5641495Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5642764Z     work/browser-results/explorer-renders-untrusted-4eaf0-scapes-Markdown-table-cells/trace.zip
+2026-12-12T10:05:54.5643652Z     Usage:
+2026-12-12T10:05:54.5643850Z 
+2026-12-12T10:05:54.5644617Z         npx playwright show-trace work/browser-results/explorer-renders-untrusted-4eaf0-scapes-Markdown-table-cells/trace.zip
+2026-12-12T10:05:54.5645154Z 
+2026-12-12T10:05:54.5645540Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5646259Z 
+2026-12-12T10:05:54.5647349Z   15) tests/browser/utilities.spec.js:36:1 › opens the kubectl reference from the catalog and searches, filters, and copies commands 
+2026-12-12T10:05:54.5647879Z 
+2026-12-12T10:05:54.5648021Z     Test timeout of 30000ms exceeded.
+2026-12-12T10:05:54.5648216Z 
+2026-12-12T10:05:54.5648410Z     Error: locator.click: Test timeout of 30000ms exceeded.
+2026-12-12T10:05:54.5648769Z     Call log:
+2026-12-12T10:05:54.5649419Z       - waiting for getByRole('article', { name: 'Helpful kubectl commands', exact: true }).getByRole('link', { name: 'Browse commands', exact: true })
+2026-12-12T10:05:54.5649952Z 
+2026-12-12T10:05:54.5649958Z 
+2026-12-12T10:05:54.5650091Z        7 |   await page.goto('./');
+2026-12-12T10:05:54.5650530Z        8 |   const tool = page.getByRole('article', { name: title, exact: true });
+2026-12-12T10:05:54.5651075Z     >  9 |   await tool.getByRole('link', { name: link, exact: true }).click();
+2026-12-12T10:05:54.5651527Z          |                                                             ^
+2026-12-12T10:05:54.5652069Z       10 |   await expect(page).toHaveURL(url => url.pathname === `${projectPath}tools/${slug}/`);
+2026-12-12T10:05:54.5652779Z       11 |   await expect(page.getByRole('heading', { name: title, level: 1, exact: true })).toBeVisible();
+2026-12-12T10:05:54.5653250Z       12 | }
+2026-12-12T10:05:54.5653788Z         at openUtility (/home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/utilities.spec.js:9:61)
+2026-12-12T10:05:54.5654562Z         at /home/runner/work/sre-devops-tools/sre-devops-tools/tests/browser/utilities.spec.js:39:3
+2026-12-12T10:05:54.5654945Z 
+2026-12-12T10:05:54.5655354Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5656683Z     work/browser-results/utilities-opens-the-kubect-360dc-filters-and-copies-commands/test-failed-1.png
+2026-12-12T10:05:54.5657525Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5658029Z 
+2026-12-12T10:05:54.5658503Z     Error Context: work/browser-results/utilities-opens-the-kubect-360dc-filters-and-copies-commands/error-context.md
+2026-12-12T10:05:54.5659003Z 
+2026-12-12T10:05:54.5659402Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5660132Z     work/browser-results/utilities-opens-the-kubect-360dc-filters-and-copies-commands/trace.zip
+2026-12-12T10:05:54.5660640Z     Usage:
+2026-12-12T10:05:54.5660752Z 
+2026-12-12T10:05:54.5661233Z         npx playwright show-trace work/browser-results/utilities-opens-the-kubect-360dc-filters-and-copies-commands/trace.zip
+2026-12-12T10:05:54.5661748Z 
+2026-12-12T10:05:54.5662089Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-12T10:05:54.5662377Z 
+2026-12-12T10:05:54.5662463Z   15 failed
+2026-12-12T10:05:54.5663064Z     tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1024px 
+2026-12-12T10:05:54.5663969Z     tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1280px 
+2026-12-12T10:05:54.5664851Z     tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1366px 
+2026-12-12T10:05:54.5666210Z     tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1440px 
+2026-12-12T10:05:54.5667193Z     tests/browser/desktop.spec.js:47:3 › keeps the selected matrix column visible and typography compact at 1920px 
+2026-12-12T10:05:54.5668089Z     tests/browser/desktop.spec.js:86:1 › pins row and column headers and disables each scroll control at its boundary 
+2026-12-12T10:05:54.5669046Z     tests/browser/desktop.spec.js:111:1 › uses a smaller regular-weight oldest line and labels EOL in matching and older records 
+2026-12-12T10:05:54.5669913Z     tests/browser/desktop.spec.js:136:1 › provides canonical and social metadata for public routes ─
+2026-12-12T10:05:54.5670698Z     tests/browser/desktop.spec.js:189:1 › shows the theme toggle in the shared header on every route 
+2026-12-12T10:05:54.5671586Z     tests/browser/explorer.spec.js:74:1 › filters the cluster view against its current EKS version and compares target releases 
+2026-12-12T10:05:54.5672564Z     tests/browser/explorer.spec.js:128:1 › opens exact-version matrix evidence and restores focus after keyboard navigation 
+2026-12-12T10:05:54.5673578Z     tests/browser/explorer.spec.js:170:1 › exports filtered cluster, comparison, and matrix Markdown with published sources and bounds 
+2026-12-12T10:05:54.5674585Z     tests/browser/explorer.spec.js:217:1 › offers the same Markdown in a persistent manual-copy field after clipboard failure 
+2026-12-12T10:05:54.5675516Z     tests/browser/explorer.spec.js:235:1 › renders untrusted record content as text and escapes Markdown table cells 
+2026-12-12T10:05:54.5677085Z     tests/browser/utilities.spec.js:36:1 › opens the kubectl reference from the catalog and searches, filters, and copies commands 
+2026-12-12T10:05:54.5677698Z   9 passed (1.1m)
+2026-12-12T10:05:54.5689938Z ##[error]Process completed with exit code 1.
+2026-12-12T10:05:54.7100252Z Post job cleanup.
+2026-12-12T10:05:54.8040773Z [command]/usr/bin/git version
+2026-12-12T10:05:54.8093783Z git version 2.56.1
+2026-12-12T10:05:54.8139319Z Temporarily overriding HOME='/home/runner/work/_temp/37862133-4caf-4a90-8f74-3a38521a54e5' before making global git config changes
+2026-12-12T10:05:54.8140562Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T10:05:54.8145572Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sre-devops-tools/sre-devops-tools
+2026-12-12T10:05:54.8188676Z Removing SSH command configuration
+2026-12-12T10:05:54.8196873Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T10:05:54.8241197Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T10:05:54.8592607Z Removing HTTP extra header
+2026-12-12T10:05:54.8598756Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T10:05:54.8643787Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T10:05:54.9050444Z Removing includeIf entries pointing to credentials config files
+2026-12-12T10:05:54.9058378Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T10:05:54.9134664Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T10:05:54.9615303Z Cleaning up orphan processes

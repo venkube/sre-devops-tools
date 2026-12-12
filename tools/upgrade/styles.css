@@ -1,0 +1,42 @@
+:root { color-scheme: light; --upgrade-border: #dfe5ef; --upgrade-muted: #5b6981; --upgrade-soft: #f4f6fb; --upgrade-accent: #4f46e5; }
+:root[data-theme="dark"] { color-scheme: dark; --upgrade-border: #2b3851; --upgrade-muted: #b3bfd4; --upgrade-soft: #1a2437; --upgrade-accent: #aaa7ff; }
+body { margin: 0; background: var(--product-background); color: var(--product-ink); font: 1rem/1.55 Inter, system-ui, sans-serif; }
+.upgrade-skip { position: fixed; inset: .75rem auto auto .75rem; z-index: 3; transform: translateY(-180%); padding: .6rem .9rem; border-radius: .35rem; background: var(--product-surface); color: var(--product-accent); }
+.upgrade-skip:focus { transform: none; }
+.upgrade-shell { padding-block: 2.5rem 4rem; }
+.upgrade-heading { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; }
+.upgrade-eyebrow { color: var(--upgrade-accent); font-size: .75rem; font-weight: 800; letter-spacing: .16em; }
+.upgrade-heading h1 { margin: .25rem 0 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -.055em; }
+.upgrade-heading > div > p:last-child { max-inline-size: 42rem; margin: .85rem 0 0; color: var(--upgrade-muted); }
+.snapshot-status { max-inline-size: 21rem; color: var(--upgrade-muted); font-size: .82rem; text-align: right; }
+.upgrade-controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1rem; margin-block-start: 2rem; padding: 1.25rem; border: 1px solid var(--upgrade-border); border-radius: .65rem; background: var(--product-surface); }
+.upgrade-controls h2 { grid-column: 1 / -1; margin: 0; font-size: 1rem; }
+.upgrade-controls label { display: grid; gap: .35rem; color: var(--upgrade-muted); font-size: .85rem; font-weight: 700; }
+.upgrade-controls select { min-block-size: 2.75rem; border: 1px solid var(--upgrade-border); border-radius: .45rem; background: var(--product-surface); color: var(--product-ink); font: inherit; }
+.upgrade-arrow { align-self: center; margin-block-start: 1.4rem; color: var(--upgrade-accent); font-size: 1.35rem; }
+.upgrade-error { margin-block-start: 1rem; padding: .8rem 1rem; border: 1px solid #b42318; border-radius: .45rem; color: #b42318; }
+.upgrade-report { margin-block-start: 1.25rem; }
+.upgrade-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.summary-card, .upgrade-panel { border: 1px solid var(--upgrade-border); border-radius: .65rem; background: var(--product-surface); }
+.summary-card { padding: 1rem; }
+.summary-card span { display: block; color: var(--upgrade-muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; }
+.summary-card strong { display: block; margin-block-start: .25rem; font-size: 1.15rem; }
+.upgrade-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(16rem, .65fr); gap: 1rem; margin-block-start: 1rem; }
+.upgrade-panel { padding: 1.25rem; }
+.upgrade-panel h2 { margin: 0 0 .8rem; font-size: 1.15rem; }
+.release-item { padding: .9rem 0; border-block-start: 1px solid var(--upgrade-border); }
+.release-item:first-child { border-block-start: 0; padding-block-start: 0; }
+.release-item h3 { margin: 0; font-size: 1rem; }
+.release-item h3 a { color: var(--upgrade-accent); }
+.release-item ul { margin: .55rem 0 0; padding-inline-start: 1.1rem; color: var(--upgrade-muted); }
+.release-item li + li { margin-block-start: .35rem; }
+.upgrade-checklist { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.upgrade-checklist li { position: relative; padding-inline-start: 1.35rem; }
+.upgrade-checklist li::before { position: absolute; inset-block-start: .55rem; inset-inline-start: 0; inline-size: .55rem; block-size: .55rem; border: 1px solid var(--upgrade-accent); border-radius: 50%; content: ""; }
+@media (max-width: 46rem) {
+  .upgrade-heading { align-items: start; flex-direction: column; }
+  .snapshot-status { text-align: left; }
+  .upgrade-controls { grid-template-columns: 1fr; }
+  .upgrade-arrow { margin: -.25rem 0; transform: rotate(90deg); justify-self: center; }
+  .upgrade-summary, .upgrade-grid { grid-template-columns: 1fr; }
+}

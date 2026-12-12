@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import fs from 'node:fs';
+
+const features = JSON.parse(fs.readFileSync(new URL('../../data/features.json', import.meta.url), 'utf8'));
 
 const projectPath = '/projects/eks-compatibility-explorer/';
 const podCommand = 'kubectl get pods -n NAMESPACE -o wide';
@@ -34,6 +37,7 @@ async function expectNoPageOverflow(page) {
 }
 
 test('opens the kubectl reference from the catalog and searches, filters, and copies commands', async ({ page }) => {
+  test.skip(features.kubectlToolkit === false, 'kubectl toolkit is disabled by feature configuration');
   await page.setViewportSize({ width: 390, height: 844 });
   await observeClipboard(page);
   await openUtility(page, 'Helpful kubectl commands', 'Browse commands', 'kubectl');

@@ -1,4 +1,4 @@
-import { evidenceClaim, publicUrl, recordedBounds } from "./evidence.js";
+import { evidenceClaim, recordedBounds } from "./evidence.js";
 import { markdownExport } from "./markdown.js";
 import {
     button,
@@ -18,7 +18,6 @@ const ui = {
     copyStatus: byId("copy-status"),
     copyError: byId("copy-error"),
     dataError: byId("data-error"),
-    repository: byId("source-repository"),
     eks: byId("eks-select"),
     comparison: byId("comparison-select"),
     comparisonControl: byId("comparison-control"),
@@ -55,22 +54,6 @@ let readiness = "all";
 let alignmentFrame;
 let evidenceTrigger;
 let copyAttempt = 0;
-
-function displayRepository(configured) {
-    const pagesSuffix = ".github.io";
-    const owner = location.hostname.endsWith(pagesSuffix)
-        ? location.hostname.slice(0, -pagesSuffix.length)
-        : "";
-    const repository = location.pathname.split("/").filter(Boolean)[0];
-    const href = publicUrl(configured) || (owner && repository
-        ? `https://github.com/${owner}/${repository}`
-        : "");
-
-    if (href) {
-        ui.repository.href = href;
-        ui.repository.title = "Open source repository";
-    }
-}
 
 function openEvidence(component, version, trigger, release) {
     evidenceTrigger = trigger;
@@ -288,11 +271,11 @@ function setupControls() {
 
 function showSnapshot(data) {
     snapshot = data;
-    const date = snapshot.generatedAt.slice(0, 10);
+    const timestamp = snapshot.builtAt || snapshot.generatedAt;
+    const date = timestamp.slice(0, 10);
     const time = element("time", null, date);
-    time.dateTime = snapshot.generatedAt;
+    time.dateTime = timestamp;
     ui.snapshotDate.replaceChildren("Snapshot ", time);
-    displayRepository(snapshot.repository);
 
     const choices = snapshot.eksVersions.map(({ version }) => option(version, `EKS ${version}`));
     ui.eks.replaceChildren(...choices);
@@ -311,7 +294,8 @@ function showSnapshot(data) {
 
 async function loadSnapshot() {
     try {
-        const response = await fetch(new URL("./matrix.json", import.meta.url));
+        const snapshotUrl = new URL("./matrix.json", import.meta.url);
+        const response = await fetch(snapshotUrl, { cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         if (data.schemaVersion !== 1 || !data.eksVersions?.length || !Array.isArray(data.components)) {

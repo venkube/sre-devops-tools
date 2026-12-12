@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Compare Amazon EKS versions and review Kubernetes release highlights for upgrade planning.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://venkube.com/tools/upgrade/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VenKube">
+  <meta property="og:title" content="EKS Upgrade Guidance | VenKube">
+  <meta property="og:description" content="Plan an Amazon EKS upgrade with lifecycle dates and Kubernetes release highlights.">
+  <meta property="og:url" content="https://venkube.com/tools/upgrade/">
+  <title>EKS Upgrade Guidance | VenKube</title>
+  <link rel="stylesheet" href="../../product.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="../../theme.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="upgrade-skip" href="#main">Skip to upgrade guidance</a>
+  <header class="product-header">
+    <div class="product-header-inner">
+      <a class="product-wordmark" href="../../"><span class="product-mark" aria-hidden="true"></span>VenKube</a>
+      <nav class="product-nav" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <div class="product-actions">
+        <a class="product-button" href="../../contact/">Contact us</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="product-shell upgrade-shell" tabindex="-1">
+    <div class="upgrade-heading">
+      <div>
+        <p class="upgrade-eyebrow">EKS UPGRADES</p>
+        <h1>EKS Upgrade Guidance</h1>
+        <p>Compare two EKS versions and turn public Kubernetes release notes into an upgrade review.</p>
+      </div>
+      <p id="snapshot-status" class="snapshot-status" role="status"></p>
+    </div>
+
+    <section class="upgrade-controls" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Choose versions</h2>
+      <label for="source-version">Current EKS
+        <select id="source-version"></select>
+      </label>
+      <span class="upgrade-arrow" aria-hidden="true">→</span>
+      <label for="target-version">Target EKS
+        <select id="target-version"></select>
+      </label>
+    </section>
+
+    <p id="upgrade-error" class="upgrade-error" role="alert" hidden></p>
+
+    <section id="upgrade-report" class="upgrade-report" aria-live="polite">
+      <div class="upgrade-summary" id="upgrade-summary"></div>
+      <div class="upgrade-grid">
+        <section class="upgrade-panel" aria-labelledby="releases-heading">
+          <h2 id="releases-heading">Release highlights</h2>
+          <div id="release-highlights"></div>
+        </section>
+        <section class="upgrade-panel" aria-labelledby="checklist-heading">
+          <h2 id="checklist-heading">Review checklist</h2>
+          <ul class="upgrade-checklist" id="upgrade-checklist"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "generatedAt": "2026-11-29T15:50:26.634688+00:00",
+  "sources": [
+    {
+      "name": "Amazon EKS Kubernetes release calendar",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html"
+    },
+    {
+      "name": "Kubernetes GitHub releases",
+      "url": "https://github.com/kubernetes/kubernetes/releases"
+    }
+  ],
+  "eksVersions": [
+    {
+      "version": "1.37",
+      "releaseDate": "2026-10-01",
+      "standardSupportEnd": "2027-12-01",
+      "extendedSupportEnd": "2028-12-01",
+      "phase": "standard"
+    },
+    {
+      "version": "1.36",
+      "releaseDate": "2026-06-02",
+      "standardSupportEnd": "2027-08-02",
+      "extendedSupportEnd": "2028-08-02",
+      "phase": "standard"
+    },
+    {
+      "version": "1.35",
+      "releaseDate": "2026-01-27",
+      "standardSupportEnd": "2027-03-27",
+      "extendedSupportEnd": "2028-03-27",
+      "phase": "standard"
+    },
+    {
+      "version": "1.34",
+      "releaseDate": "2025-10-02",
+      "standardSupportEnd": "2026-12-02",
+      "extendedSupportEnd": "2027-12-02",
+      "phase": "standard"
+    },
+    {
+      "version": "1.33",
+      "releaseDate": "2025-05-29",
+      "standardSupportEnd": "2026-07-29",
+      "extendedSupportEnd": "2027-07-29",
+      "phase": "extended"
+    },
+    {
+      "version": "1.32",
+      "releaseDate": "2025-01-23",
+      "standardSupportEnd": "2026-03-23",
+      "extendedSupportEnd": "2027-03-23",
+      "phase": "extended"
+    },
+    {
+      "version": "1.31",
+      "releaseDate": "2024-09-26",
+      "standardSupportEnd": "2025-11-26",
+      "extendedSupportEnd": "2026-11-26",
+      "phase": "end-of-support"
+    },
+    {
+      "version": "1.30",
+      "releaseDate": "2024-05-23",
+      "standardSupportEnd": "2025-07-23",
+      "extendedSupportEnd": "2026-07-23",
+      "phase": "end-of-support"
+    },
+    {
+      "version": "1.29",
+      "releaseDate": "2024-01-23",
+      "standardSupportEnd": "2025-03-23",
+      "extendedSupportEnd": "2026-03-23",
+      "phase": "end-of-support"
+    },
+    {
+      "version": "1.28",
+      "releaseDate": "2023-09-26",
+      "standardSupportEnd": "2024-11-26",
+      "extendedSupportEnd": "2025-11-26",
+      "phase": "end-of-support"
+    }
+  ],
+  "kubernetes": [
+    {
+      "minor": "1.30",
+      "latest": "1.30.14",
+      "releaseDate": "2025-06-18T18:59:13Z",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.30.14",
+      "highlights": []
+    },
+    {
+      "minor": "1.31",
+      "latest": "1.31.14",
+      "releaseDate": "2025-11-12T11:33:24Z",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.31.14",
+      "highlights": []
+    },
+    {
+      "minor": "1.32",
+      "latest": "1.32.13",
+      "releaseDate": "2026-02-26T23:58:24Z",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.32.13",
+      "highlights": []
+    },
+    {
+      "minor": "1.33",
+      "latest": "1.33.13",
+      "releaseDate": "2026-06-12T11:30:10Z",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.33.13",
+      "highlights": []
+    },
+    {
+      "minor": "1.34",
+      "latest": "1.34.13",
+      "releaseDate": "2026-10-28T04:37:39Z",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.34.13",
+      "highlights": []
+    },
+    {
+      "minor": "1.35",
+      "latest": "1.35.11",
+      "releaseDate": "2026-11-25T14:57:49Z",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.35.11",
+      "highlights": []
+    },
+    {
+      "minor": "1.36",
+      "latest": "1.36.7",
+      "releaseDate": "2026-11-25T14:57:06Z",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.36.7",
+      "highlights": []
+    },
+    {
+      "minor": "1.37",
+      "latest": "1.37.3",
+      "releaseDate": "2026-11-25T14:55:41Z",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.37.3",
+      "highlights": []
+    }
+  ]
+}

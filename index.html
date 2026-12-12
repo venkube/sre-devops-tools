@@ -39,7 +39,7 @@
         <a href="#about">About</a>
       </nav>
       <div class="product-actions">
-        <a class="product-button" href="https://github.com/venkube/sre-devops-tools">GitHub</a>
+        <a class="product-button" href="./contact/">Contact us</a>
       </div>
     </div>
   </header>
@@ -67,6 +67,7 @@
       <div class="product-shell">
         <h2 id="tools-title">Available tools</h2>
         <ul class="landing-tool-list">
+          <!-- feature:eksCompatibilityExplorer:start -->
           <li>
             <article class="landing-tool" aria-labelledby="matrix-title">
               <span class="landing-tool-icon landing-tool-icon-matrix" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -80,6 +81,8 @@
               </div>
             </article>
           </li>
+          <!-- feature:eksCompatibilityExplorer:end -->
+          <!-- feature:sloCalculator:start -->
           <li>
             <article class="landing-tool" aria-labelledby="slo-title">
               <span class="landing-tool-icon" aria-hidden="true"><b>%</b></span>
@@ -92,6 +95,8 @@
               </div>
             </article>
           </li>
+          <!-- feature:sloCalculator:end -->
+          <!-- feature:kubectlToolkit:start -->
           <li>
             <article class="landing-tool" aria-labelledby="kubectl-title">
               <span class="landing-tool-icon landing-tool-icon-command" aria-hidden="true">&gt;_</span>
@@ -104,6 +109,8 @@
               </div>
             </article>
           </li>
+          <!-- feature:kubectlToolkit:end -->
+          <!-- feature:timezoneConverter:start -->
           <li>
             <article class="landing-tool" aria-labelledby="timezone-title">
               <span class="landing-tool-icon landing-tool-icon-time" aria-hidden="true"><i></i></span>
@@ -116,6 +123,21 @@
               </div>
             </article>
           </li>
+          <!-- feature:timezoneConverter:end -->
+          <!-- feature:eksUpgradeGuidance:start -->
+          <li>
+            <article class="landing-tool" aria-labelledby="upgrade-title">
+              <span class="landing-tool-icon" aria-hidden="true">↑</span>
+              <div class="landing-tool-copy">
+                <h3 id="upgrade-title">EKS Upgrade Guidance</h3>
+                <p>Compare EKS versions, review Kubernetes release highlights, and plan a safer upgrade.</p>
+              </div>
+              <div class="landing-tool-actions">
+                <a class="product-button product-button-primary" href="./tools/upgrade/">Plan an upgrade</a>
+              </div>
+            </article>
+          </li>
+          <!-- feature:eksUpgradeGuidance:end -->
         </ul>
       </div>
     </section>
@@ -123,8 +145,8 @@
     <section id="about" class="landing-about product-shell" aria-labelledby="about-title">
       <h2 id="about-title">About VenKube</h2>
       <div>
-        <p>VenKube is an open-source toolkit for DevOps and platform engineers. You can inspect how each utility works, verify the sources behind its results, and contribute fixes or new tools.</p>
-        <a class="landing-text-link" href="https://github.com/venkube/sre-devops-tools/blob/main/CONTRIBUTING.md">How to contribute</a>
+        <p>VenKube is a practical toolkit for DevOps and platform engineers. Use it to check compatibility, calculate reliability targets, run common operations, and plan upgrades.</p>
+        <a class="landing-text-link" href="./contact/">Ask a question or share feedback</a>
       </div>
     </section>
   </main>
@@ -143,9 +165,6 @@
           <h2 id="contact-title">Contact us</h2>
           <p>Built by VenuMadhav Palugula. Have a question or an idea? <a href="./contact/">Get in touch</a>.</p>
         </section>
-      </div>
-      <div class="landing-footer-license">
-        <a href="https://github.com/venkube/sre-devops-tools/blob/main/LICENSE">MIT License</a>
       </div>
     </div>
   </footer>
