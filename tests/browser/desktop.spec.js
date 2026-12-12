@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { syntheticSnapshot } from './fixture.js';
+import fs from 'node:fs';
+
+const features = JSON.parse(fs.readFileSync(new URL('../../data/features.json', import.meta.url), 'utf8'));
 
 const widths = [1024, 1280, 1366, 1440, 1920];
 const showMatrix = page => page.getByRole('button', { name: 'Full matrix', exact: true }).click();
@@ -136,12 +139,12 @@ test('uses a smaller regular-weight oldest line and labels EOL in matching and o
 test('provides canonical and social metadata for public routes', async ({ page }) => {
   const routes = [
     ['./', 'https://venkube.com/'],
-    ['./explorer/', 'https://venkube.com/explorer/'],
-    ['./tools/slo/', 'https://venkube.com/tools/slo/'],
-    ['./tools/kubectl/', 'https://venkube.com/tools/kubectl/'],
-    ['./tools/timezone/', 'https://venkube.com/tools/timezone/'],
     ['./contact/', 'https://venkube.com/contact/'],
   ];
+  if (features.eksCompatibilityExplorer !== false) routes.push(['./explorer/', 'https://venkube.com/explorer/']);
+  if (features.sloCalculator !== false) routes.push(['./tools/slo/', 'https://venkube.com/tools/slo/']);
+  if (features.kubectlToolkit !== false) routes.push(['./tools/kubectl/', 'https://venkube.com/tools/kubectl/']);
+  if (features.timezoneConverter !== false) routes.push(['./tools/timezone/', 'https://venkube.com/tools/timezone/']);
 
   for (const [route, canonical] of routes) {
     await page.goto(route);
@@ -190,14 +193,16 @@ test('shows the theme toggle in the shared header on every route', async ({ page
   await page.goto('./');
   await page.evaluate(() => localStorage.removeItem('eks-compatibility-theme'));
 
-  for (const route of [
+  const routes = [
     './',
     './contact/',
-    './explorer/',
-    './tools/kubectl/',
-    './tools/slo/',
-    './tools/timezone/',
-  ]) {
+  ];
+  if (features.eksCompatibilityExplorer !== false) routes.push('./explorer/');
+  if (features.kubectlToolkit !== false) routes.push('./tools/kubectl/');
+  if (features.sloCalculator !== false) routes.push('./tools/slo/');
+  if (features.timezoneConverter !== false) routes.push('./tools/timezone/');
+
+  for (const route of routes) {
     await page.evaluate(() => localStorage.removeItem('eks-compatibility-theme'));
     await page.goto(route);
     const toggle = page.locator('.product-actions').getByRole('button', { name: 'Dark mode', exact: true });
