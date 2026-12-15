@@ -14,6 +14,10 @@
 /tools/upgrade/upgrade.json
   Cache-Control: public, max-age=0, must-revalidate
 
+/tools/aws-audit/data/versions.json
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
 /*.css
   Cache-Control: public, max-age=0, must-revalidate
 

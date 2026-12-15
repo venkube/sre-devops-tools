@@ -68,7 +68,7 @@ The AWS-managed add-on sources list builds for the versions covered by their tab
 | `index.html`, `landing.css`, `landing.js` | Toolkit landing page and catalog. |
 | `product.css` | Shared navigation, typography, and button styles. |
 | `tools/explorer/` | Compatibility Explorer and its checked-in snapshot. |
-| `tools/slo/`, `tools/kubectl/`, `tools/timezone/` | Standalone browser utilities. |
+| `tools/aws-audit/`, `tools/slo/`, `tools/kubectl/`, `tools/timezone/` | Standalone browser utilities. |
 | `data/` | Component and source definitions, EKS window, and public overrides. |
 | `scripts/` | Source adapters, snapshot generation and validation, and static assembly. |
 | `tests/` | Offline Python fixtures and Playwright browser tests. |
@@ -100,6 +100,7 @@ Features are controlled in `data/features.json`:
 ```json
 {
   "eksCompatibilityExplorer": true,
+  "awsVersionAudit": true,
   "sloCalculator": true,
   "kubectlToolkit": true,
   "timezoneConverter": true,

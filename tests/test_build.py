@@ -21,7 +21,7 @@ class BuildTests(unittest.TestCase):
         for asset in ("index.html", "landing.css", "landing.js", "product.css", "theme.js", "robots.txt", "sitemap.xml", "404.html"):
             (self.source / asset).write_text(asset, encoding="utf-8")
         (self.source / "_headers").write_text("/* security headers */", encoding="utf-8")
-        for tool in ("explorer", "kubectl", "timezone", "slo", "upgrade", "example"):
+        for tool in ("explorer", "aws-audit", "kubectl", "timezone", "slo", "upgrade", "example"):
             directory = self.source / "tools" / tool
             directory.mkdir(parents=True)
             (directory / "index.html").write_text(tool, encoding="utf-8")
@@ -49,7 +49,7 @@ class BuildTests(unittest.TestCase):
         for asset in ("index.html", "contact.css", "contact.js"):
             self.assertTrue((self.output / "contact" / asset).is_file())
         self.assertTrue((self.output / "explorer" / "app.js").is_file())
-        for route in ("kubectl", "timezone", "slo", "upgrade", "example"):
+        for route in ("aws-audit", "kubectl", "timezone", "slo", "upgrade", "example"):
             with self.subTest(route=route):
                 self.assertTrue((self.output / "tools" / route / "index.html").is_file())
         deployed = json.loads((self.output / "matrix.json").read_text(encoding="utf-8"))
@@ -101,6 +101,7 @@ class BuildTests(unittest.TestCase):
         (self.source / "data" / "features.json").write_text(
             json.dumps({
                 "eksCompatibilityExplorer": False,
+                "awsVersionAudit": False,
                 "sloCalculator": False,
                 "kubectlToolkit": False,
                 "timezoneConverter": False,
@@ -113,6 +114,7 @@ class BuildTests(unittest.TestCase):
                 f"<!-- feature:{feature}:start -->{feature}<!-- feature:{feature}:end -->"
                 for feature in (
                     "eksCompatibilityExplorer",
+                    "awsVersionAudit",
                     "sloCalculator",
                     "kubectlToolkit",
                     "timezoneConverter",
@@ -126,6 +128,7 @@ class BuildTests(unittest.TestCase):
                 f'<url><loc>https://venkube.com{route}</loc></url>'
                 for route in (
                     "/explorer/",
+                    "/tools/aws-audit/",
                     "/tools/slo/",
                     "/tools/kubectl/",
                     "/tools/timezone/",
@@ -139,6 +142,29 @@ class BuildTests(unittest.TestCase):
 
         self.assertEqual((self.output / "index.html").read_text(encoding="utf-8"), "")
         self.assertFalse((self.output / "explorer").exists())
-        for route in ("slo", "kubectl", "timezone", "upgrade"):
+        for route in ("aws-audit", "slo", "kubectl", "timezone", "upgrade"):
             self.assertFalse((self.output / "tools" / route).exists())
         self.assertEqual((self.output / "sitemap.xml").read_text(encoding="utf-8"), "")
+
+    def test_disabled_aws_audit_removes_homepage_card_route_and_sitemap(self):
+        (self.source / "data").mkdir()
+        (self.source / "data" / "features.json").write_text(
+            '{"awsVersionAudit": false}',
+            encoding="utf-8",
+        )
+        (self.source / "index.html").write_text(
+            "before<!-- feature:awsVersionAudit:start -->"
+            '<li><a href="./tools/aws-audit/">AWS Audit</a></li>'
+            "<!-- feature:awsVersionAudit:end -->after",
+            encoding="utf-8",
+        )
+        (self.source / "sitemap.xml").write_text(
+            '<urlset><url><loc>https://venkube.com/tools/aws-audit/</loc></url></urlset>',
+            encoding="utf-8",
+        )
+
+        build(self.source, self.output)
+
+        self.assertEqual((self.output / "index.html").read_text(encoding="utf-8"), "beforeafter")
+        self.assertFalse((self.output / "tools" / "aws-audit").exists())
+        self.assertNotIn("/tools/aws-audit/", (self.output / "sitemap.xml").read_text(encoding="utf-8"))

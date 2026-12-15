@@ -1,5 +1,6 @@
 {
   "eksCompatibilityExplorer": true,
+  "awsVersionAudit": true,
   "sloCalculator": true,
   "kubectlToolkit": false,
   "timezoneConverter": true,

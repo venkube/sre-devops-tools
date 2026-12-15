@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Review an AWS version audit report in your browser. Find outdated services and approaching end-of-life dates without uploading your report.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://venkube.com/tools/aws-audit/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VenKube">
+  <meta property="og:title" content="AWS Version Audit | VenKube">
+  <meta property="og:description" content="Review AWS service versions and end-of-life risks privately in your browser.">
+  <meta property="og:url" content="https://venkube.com/tools/aws-audit/">
+  <meta name="twitter:card" content="summary">
+  <title>AWS Version Audit | VenKube</title>
+  <link rel="stylesheet" href="../../product.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="../../theme.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="audit-skip" href="#main">Skip to report viewer</a>
+  <header class="product-header">
+    <div class="product-header-inner">
+      <a class="product-wordmark" href="../../"><span class="product-mark" aria-hidden="true"></span>VenKube</a>
+      <nav class="product-nav" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../#tools">Tools</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <div class="product-actions">
+        <a class="product-button" href="../../contact/">Contact us</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="product-shell audit-shell" tabindex="-1">
+    <div class="audit-heading">
+      <div>
+        <h1>AWS Version Audit</h1>
+        <p id="report-meta" class="audit-subtitle">Sample data. Upload your own report.json to see your resources.</p>
+      </div>
+      <span class="audit-privacy">Private: runs in your browser</span>
+    </div>
+
+    <section id="drop-zone" class="audit-drop" aria-label="Load an audit report">
+      <p>Drag and drop your <strong>report.json</strong> here, or choose a report from your device.</p>
+      <div class="audit-drop-actions">
+        <button id="upload-button" class="product-button product-button-primary" type="button">Upload report</button>
+        <input id="report-file" type="file" accept=".json,application/json" hidden>
+        <button id="sample-button" class="audit-text-button" type="button">Load sample</button>
+      </div>
+    </section>
+    <p id="report-error" class="audit-error" role="alert" hidden></p>
+
+    <section class="audit-overview" aria-label="Audit summary">
+      <article class="audit-card audit-score">
+        <div id="health-donut" class="audit-donut" role="img" aria-label="Health score">
+          <div class="audit-donut-center">
+            <strong id="health-percent">0%</strong>
+            <span>healthy</span>
+          </div>
+        </div>
+        <div>
+          <h2>Health score</h2>
+          <p id="health-summary" class="audit-muted"></p>
+        </div>
+      </article>
+      <div id="status-cards" class="audit-status-cards" aria-label="Findings by status"></div>
+    </section>
+
+    <section class="audit-results" aria-label="Audited resources">
+      <div class="audit-toolbar">
+        <label class="audit-search">
+          <span class="audit-sr-only">Search by name or resource</span>
+          <input id="search" type="search" placeholder="Search by name or resource">
+        </label>
+        <label>
+          <span class="audit-sr-only">Filter by account</span>
+          <select id="account-filter" aria-label="Account"></select>
+        </label>
+        <label>
+          <span class="audit-sr-only">Filter by region</span>
+          <select id="region-filter" aria-label="Region"></select>
+        </label>
+        <label>
+          <span class="audit-sr-only">Filter by service</span>
+          <select id="service-filter" aria-label="Service"></select>
+        </label>
+        <button id="csv-button" class="product-button" type="button">Export CSV</button>
+        <span id="result-count" class="audit-count" aria-live="polite"></span>
+      </div>
+
+      <div class="audit-table-scroll" role="region" aria-label="Resources; scroll horizontally to view all columns" tabindex="0">
+        <table>
+          <thead><tr id="table-head"></tr></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <p id="empty-results" class="audit-empty" hidden>No resources match your filters.</p>
+      </div>
+    </section>
+
+    <section class="audit-install" aria-labelledby="install-title">
+      <h2 id="install-title">Install the CLI</h2>
+      <p>Build an inventory and scan AWS from your terminal:</p>
+      <pre><code>pipx install venkube-audit
+venkube-audit scan --profile &lt;name&gt; --out report.json</code></pre>
+    </section>
+  </main>
+
+  <footer class="audit-footer product-shell">Your report never leaves your browser.</footer>
+</body>
+</html>

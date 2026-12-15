@@ -67,6 +67,7 @@ def apply_feature_config(staged: Path, features: dict) -> None:
     html = index.read_text(encoding="utf-8")
     mappings = {
         "eksCompatibilityExplorer": "eksCompatibilityExplorer",
+        "awsVersionAudit": "awsVersionAudit",
         "sloCalculator": "sloCalculator",
         "kubectlToolkit": "kubectlToolkit",
         "timezoneConverter": "timezoneConverter",
@@ -87,6 +88,7 @@ def apply_feature_config(staged: Path, features: dict) -> None:
     sitemap_text = sitemap.read_text(encoding="utf-8")
     route_mappings = {
         "eksCompatibilityExplorer": "/explorer/",
+        "awsVersionAudit": "/tools/aws-audit/",
         "sloCalculator": "/tools/slo/",
         "kubectlToolkit": "/tools/kubectl/",
         "timezoneConverter": "/tools/timezone/",
@@ -143,6 +145,7 @@ def build(source: Path, output: Path, *, now: datetime | None = None) -> None:
             raise MatrixError(f"tool source directory cannot be a symbolic link: {tool}")
         _require_asset(tool / "index.html")
     directory_features = {
+        "aws-audit": "awsVersionAudit",
         "upgrade": "eksUpgradeGuidance",
         "kubectl": "kubectlToolkit",
         "timezone": "timezoneConverter",

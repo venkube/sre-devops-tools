@@ -142,6 +142,7 @@ test('provides canonical and social metadata for public routes', async ({ page }
     ['./contact/', 'https://venkube.com/contact/'],
   ];
   if (features.eksCompatibilityExplorer !== false) routes.push(['./explorer/', 'https://venkube.com/explorer/']);
+  if (features.awsVersionAudit !== false) routes.push(['./tools/aws-audit/', 'https://venkube.com/tools/aws-audit/']);
   if (features.sloCalculator !== false) routes.push(['./tools/slo/', 'https://venkube.com/tools/slo/']);
   if (features.kubectlToolkit !== false) routes.push(['./tools/kubectl/', 'https://venkube.com/tools/kubectl/']);
   if (features.timezoneConverter !== false) routes.push(['./tools/timezone/', 'https://venkube.com/tools/timezone/']);
@@ -158,6 +159,14 @@ test('does not expose the disabled EKS upgrade guidance feature', async ({ page 
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'EKS Upgrade Guidance', exact: true })).toHaveCount(0);
   await page.goto('./tools/upgrade/');
+  await expect(page.getByRole('heading', { name: "We couldn't find that page.", exact: true })).toBeVisible();
+});
+
+test('does not expose the disabled AWS audit feature', async ({ page }) => {
+  test.skip(features.awsVersionAudit !== false, 'AWS audit is enabled by feature configuration');
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'AWS Version Audit', level: 1, exact: true })).toHaveCount(0);
+  await page.goto('./tools/aws-audit/');
   await expect(page.getByRole('heading', { name: "We couldn't find that page.", exact: true })).toBeVisible();
 });
 
@@ -198,6 +207,7 @@ test('shows the theme toggle in the shared header on every route', async ({ page
     './contact/',
   ];
   if (features.eksCompatibilityExplorer !== false) routes.push('./explorer/');
+  if (features.awsVersionAudit !== false) routes.push('./tools/aws-audit/');
   if (features.kubectlToolkit !== false) routes.push('./tools/kubectl/');
   if (features.sloCalculator !== false) routes.push('./tools/slo/');
   if (features.timezoneConverter !== false) routes.push('./tools/timezone/');
