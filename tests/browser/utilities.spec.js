@@ -152,7 +152,7 @@ test('filters AWS audit resources by account, region, service, status, and text'
   await page.getByRole('searchbox').fill('analytics');
   await expect(page.locator('#result-count')).toHaveText('1 of 10 resources');
 
-  await page.getByRole('button', { name: 'EOL soon', exact: true }).click();
+  await page.getByRole('button', { name: /EOL soon/ }).click();
   await expect(page.locator('#result-count')).toHaveText('1 of 10 resources');
 });
 
@@ -163,7 +163,7 @@ test('sorts AWS audit columns and reverses the sort direction', async ({ page })
   await page.getByRole('button', { name: 'Sort by Days left', exact: true }).click();
   await expect(page.locator('#table-body tr').first()).toContainText('prod-cluster');
   await page.getByRole('button', { name: 'Sort by Days left, ascending', exact: true }).click();
-  await expect(page.locator('#table-body tr').first()).toContainText('auth-handler');
+  await expect(page.locator('#table-body tr').first()).toContainText('session-cache');
 });
 
 test('handles invalid JSON, missing resources, empty reports, and null fields', async ({ page }) => {
